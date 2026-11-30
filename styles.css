@@ -1184,6 +1184,14 @@ dialog p {
   }
 }
 @media (max-width: 24rem) {
+  .brand {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+  .brandtype {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
   .brand strong {
     max-width: 6.5rem;
     white-space: normal;
