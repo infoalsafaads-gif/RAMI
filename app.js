@@ -205,6 +205,25 @@ Object.assign(T.zh, {
   routeText: "进口、供应和零售相互连接。",
 });
 Object.assign(T.ar, {
+  menuLabel: "القائمة",
+  dayMode: "الوضع النهاري",
+  nightMode: "الوضع الليلي",
+  hatloName: "هاتلو",
+  hatloByline: "علامة سناكات من شركة جمال غانم",
+  hatloTagline: "طعم من عالم تاني",
+  hatloIntro:
+    "تعرّف على شيبس هاتلو وحبّ دوار الشمس، من تشكيلة السناكات التي تقدّمها شركة جمال غانم.",
+  hatloProducts: "منتجات هاتلو",
+  hatloPackAlt: "عبوتا شيبس هاتلو بالملح الخفيف وبالكريمة الحامضة والبصل",
+  hatloPackCaption: "صورة عبوات شيبس هاتلو الأصلية",
+  hatloChipsCopy:
+    "رقائق بطاطا بنكهات متعددة. تُظهر العبوات في الصورة نكهة الملح الخفيف ونكهة الكريمة الحامضة والبصل.",
+  hatloSeedsCopy:
+    "حبّ دوار الشمس من تشكيلة سناكات هاتلو. استفسر من الشركة عن العبوات والتوفّر.",
+  hatloEnquire: "استفسر عن منتجات هاتلو",
+  hatloEnquireCopy:
+    "تواصل مع شركة جمال غانم لمعرفة المنتجات المتوفّرة وأحجام العبوات وتفاصيل التوريد بالجملة.",
+  hatloBack: "العودة إلى موقع جمال غانم",
   photoNote: "صورة توضيحية",
   photosNote: "الصور توضيحية",
   packagingPhoto: "شاهد صورة عبوات هاتلو الأصلية",
@@ -228,6 +247,26 @@ Object.assign(T.ar, {
   palestine: "فلسطين",
 });
 Object.assign(T.en, {
+  menuLabel: "Menu",
+  dayMode: "Light mode",
+  nightMode: "Dark mode",
+  hatloName: "Hatlo",
+  hatloByline: "A snack brand from Jamal Ghanem Company",
+  hatloTagline: "A taste from another world",
+  hatloIntro:
+    "Explore Hatlo potato chips and sunflower seeds from Jamal Ghanem Company’s snack range.",
+  hatloProducts: "Hatlo products",
+  hatloPackAlt:
+    "Hatlo chips bags in lightly salted and sour cream and onion flavors",
+  hatloPackCaption: "Original Hatlo chips packaging",
+  hatloChipsCopy:
+    "Potato chips in a range of flavors. The packaging shown features the Lightly Salted and Sour Cream & Onion flavors.",
+  hatloSeedsCopy:
+    "Sunflower seeds from the Hatlo snack range. Contact the company for packaging and availability.",
+  hatloEnquire: "Enquire about Hatlo products",
+  hatloEnquireCopy:
+    "Contact Jamal Ghanem Company for current availability, pack sizes, and wholesale supply.",
+  hatloBack: "Back to the Jamal Ghanem website",
   photoNote: "Illustrative photo",
   photosNote: "Illustrative photos",
   packagingPhoto: "See the original Hatlo packaging photo",
@@ -252,6 +291,24 @@ Object.assign(T.en, {
   palestine: "Palestine",
 });
 Object.assign(T.zh, {
+  menuLabel: "菜单",
+  dayMode: "浅色模式",
+  nightMode: "深色模式",
+  hatloName: "Hatlo",
+  hatloByline: "贾马尔·加奈姆公司旗下零食品牌",
+  hatloTagline: "来自另一个世界的味道",
+  hatloIntro: "了解贾马尔·加奈姆公司旗下 Hatlo 的薯片和葵花籽。",
+  hatloProducts: "Hatlo 产品",
+  hatloPackAlt: "Hatlo 淡盐味与酸奶油洋葱味薯片包装",
+  hatloPackCaption: "Hatlo 薯片原包装照片",
+  hatloChipsCopy:
+    "Hatlo 薯片有多种口味。图中的包装展示了淡盐味和酸奶油洋葱味。",
+  hatloSeedsCopy:
+    "Hatlo 零食系列中的葵花籽。有关包装规格和供货情况，请直接联系公司。",
+  hatloEnquire: "咨询 Hatlo 产品",
+  hatloEnquireCopy:
+    "如需了解现货、包装规格及批发供应详情，请联系贾马尔·加奈姆公司。",
+  hatloBack: "返回贾马尔·加奈姆公司网站",
   photoNote: "示意照片",
   photosNote: "示意照片",
   packagingPhoto: "查看 Hatlo 原包装照片",
@@ -283,6 +340,29 @@ Object.assign(T.zh, {
   const nav = document.querySelector("#navigation");
   const menu = document.querySelector("#menu");
   const navLinks = [...nav.querySelectorAll("a")];
+  const themeButton = document.querySelector("#themeToggle");
+  const isHatlo = root.dataset.page === "hatlo";
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    const dark = theme === "dark";
+    const strings = T[root.lang];
+    themeButton.textContent = dark ? "☀" : "☾";
+    themeButton.title = dark ? strings.dayMode : strings.nightMode;
+    themeButton.setAttribute("aria-label", themeButton.title);
+    themeButton.setAttribute("aria-pressed", String(dark));
+    try {
+      localStorage.setItem("jg-theme", theme);
+    } catch {}
+  }
+
+  let savedTheme = "light";
+  try {
+    if (localStorage.getItem("jg-theme") === "dark") savedTheme = "dark";
+  } catch {}
+  themeButton.addEventListener("click", () => {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
 
   function setLanguage(language) {
     const selected = Object.hasOwn(T, language) ? language : "ar";
@@ -301,8 +381,14 @@ Object.assign(T.zh, {
         String(button.dataset.l === selected),
       );
     });
-    document.title = strings.aT + " | " + strings.topline;
-    document.querySelector('meta[name="description"]').content = strings.hsub;
+    menu.setAttribute("aria-label", strings.menuLabel);
+    document.title = isHatlo
+      ? strings.hatloName + " | " + strings.aT
+      : strings.aT + " | " + strings.topline;
+    document.querySelector('meta[name="description"]').content = isHatlo
+      ? strings.hatloIntro
+      : strings.hsub;
+    setTheme(root.dataset.theme || savedTheme);
     try {
       localStorage.setItem("lang", selected);
     } catch {}
@@ -336,12 +422,14 @@ Object.assign(T.zh, {
   });
 
   if ("IntersectionObserver" in window) {
-    const sections = navLinks.map((link) => document.querySelector(link.hash));
+    const sectionLinks = navLinks.filter((link) =>
+      link.getAttribute("href").startsWith("#"),
+    );
     const observer = new IntersectionObserver(
       (entries) => {
         const current = entries.find((entry) => entry.isIntersecting);
         if (!current) return;
-        navLinks.forEach((link) => {
+        sectionLinks.forEach((link) => {
           const active = link.hash === "#" + current.target.id;
           link.classList.toggle("on", active);
           if (active) link.setAttribute("aria-current", "location");
@@ -350,13 +438,15 @@ Object.assign(T.zh, {
       },
       { rootMargin: "-30% 0px -55% 0px" },
     );
-    sections.forEach((section) => observer.observe(section));
+    sectionLinks.forEach((link) =>
+      observer.observe(document.getElementById(link.hash.slice(1))),
+    );
   }
 
   const welcome = document.querySelector("#welcome");
   const brand = document.querySelector(".brand");
   const directEntry = !location.hash || location.hash === "#home";
-  if (directEntry && typeof welcome.showModal === "function") {
+  if (directEntry && typeof welcome?.showModal === "function") {
     const reducedMotion = matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -388,6 +478,7 @@ Object.assign(T.zh, {
   }
 
   const gallery = document.querySelector("#gallery");
+  if (!gallery) return;
   const galleryImage = gallery.querySelector("img");
   const galleryCaption = gallery.querySelector("p");
   document.querySelectorAll(".project-open").forEach((button) => {
