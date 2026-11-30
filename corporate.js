@@ -100,11 +100,6 @@ function intent(s) {
       night: "الوضع الليلي",
       slides: [
         [
-          "تجارة · استيراد · تجزئة",
-          "من الصين إلى فلسطين",
-          "شركة فلسطينية تستورد المنتجات من الصين وتورّدها للتجار والمتاجر، وتبيعها عبر فروع رامي ماركت.",
-        ],
-        [
           "أعمالنا · رامي ماركت",
           "رامي ماركت في دير الغصون",
           "فرعان في دير الغصون لخدمة المنطقة.",
@@ -136,11 +131,6 @@ function intent(s) {
       night: "Dark mode",
       slides: [
         [
-          "Trade · Import · Retail",
-          "From China to Palestine",
-          "A Palestinian company importing goods from China, supplying retailers, and serving shoppers through Rami Market.",
-        ],
-        [
           "Our business · Rami Market",
           "Rami Market in Deir al-Ghusun",
           "Two stores in Deir al-Ghusun serving the local area.",
@@ -171,11 +161,6 @@ function intent(s) {
       day: "浅色模式",
       night: "深色模式",
       slides: [
-        [
-          "贸易 · 进口 · 零售",
-          "从中国到巴勒斯坦",
-          "一家巴勒斯坦企业，从中国进口，为商家供应商品，并通过拉米超市服务当地顾客。",
-        ],
         ["我们的业务 · 拉米超市", "代尔古松的拉米超市", "代尔古松的两家门店。"],
         [
           "我们的品牌 · Hatlo",
@@ -292,13 +277,18 @@ function intent(s) {
   function show(number) {
     slide = (number + slides.length) % slides.length;
     const { target, label, photo } = slides[slide];
-    const [kicker, heading, description] = ui[lang()].slides[slide];
+    const language = lang();
+    const strings = T[language];
+    const [kicker, heading, description] =
+      slide === 0
+        ? [strings.kick, strings.h1, strings.hsub]
+        : ui[language].slides[slide - 1];
     hero.dataset.slide = String(slide);
     hero.querySelector(".k").textContent = kicker;
     hero.querySelector("h1").textContent = heading;
     hero.querySelector(".hc p").textContent = description;
     slideAction.href = target;
-    slideAction.textContent = T[lang()][label];
+    slideAction.textContent = strings[label];
     if (photo) alternatePhoto.style.backgroundImage = 'url("' + photo + '")';
     $("#slideNum").textContent = String(slide + 1).padStart(2, "0");
     controls.forEach((button, index) => {
