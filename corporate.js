@@ -81,10 +81,16 @@ function intent(s) {
     lang = () => (["ar", "en", "zh"].includes(root.lang) ? root.lang : "ar");
   const ui = {
     ar: {
-      assistant: "مساعد الشركة",
-      status: "إجابات من معلومات الشركة",
+      assistant: "المساعد الذكي",
+      status: "عربي · English · 中文",
+      working: "عم بحضّر الرد…",
+      limited: "المعلومات الأساسية متاحة",
+      fallbackMessage:
+        "تعذّر الاتصال بالمساعد الذكي. هذا رد من معلومات الموقع المتاحة.",
+      privacy: "تُرسل رسائلك إلى ElevenLabs لتوليد الرد.",
       placeholder: "اكتب سؤالك هنا…",
-      welcome: "أهلاً بك في شركة جمال غانم! كيف يمكنني مساعدتك؟",
+      welcome:
+        "أهلاً! اسألني عن جمال غانم أو اكتب سؤالاً آخر بالعربي أو الإنجليزي أو الصيني.",
       suggest: [
         "كيف أستورد من الصين؟",
         "وين فروع رامي ماركت؟",
@@ -112,10 +118,16 @@ function intent(s) {
       ],
     },
     en: {
-      assistant: "Company assistant",
-      status: "Answers from company information",
+      assistant: "AI assistant",
+      status: "العربية · English · 中文",
+      working: "Preparing a reply…",
+      limited: "Basic information available",
+      fallbackMessage:
+        "The AI assistant is unavailable. This reply uses information from the website.",
+      privacy: "Your messages are sent to ElevenLabs to generate a reply.",
       placeholder: "Ask a question…",
-      welcome: "Welcome to Jamal Ghanem Company. How can I help?",
+      welcome:
+        "Hi! Ask me about Jamal Ghanem or ask another question in Arabic, English, or Chinese.",
       suggest: [
         "How do I import from China?",
         "Where are Rami Market branches?",
@@ -143,10 +155,15 @@ function intent(s) {
       ],
     },
     zh: {
-      assistant: "公司助手",
-      status: "基于公司信息的回答",
+      assistant: "AI 助手",
+      status: "العربية · English · 中文",
+      working: "正在准备回复…",
+      limited: "可查询基本信息",
+      fallbackMessage: "AI 助手暂时无法连接，以下回复来自网站提供的信息。",
+      privacy: "您的消息会发送至 ElevenLabs 以生成回复。",
       placeholder: "请输入问题…",
-      welcome: "欢迎来到贾马尔·加奈姆公司！请问有什么可以帮您？",
+      welcome:
+        "您好！您可以用中文、阿拉伯语或英语询问贾马尔·加奈姆公司的情况，也可以提出其他问题。",
       suggest: [
         "如何从中国进口？",
         "拉米超市分店在哪里？",
@@ -173,9 +190,25 @@ function intent(s) {
   const phone = "+972 59-912-8888",
     mail = "ramighanem189@gmail.com",
     contact = () => phone + " | " + mail;
-  function answer(q) {
+  function questionLanguage(question, fallback = lang()) {
+    if (/بالصيني|用中文|(?:reply|answer|respond) in Chinese/i.test(question))
+      return "zh";
+    if (
+      /بالإنجليزي|بالانجليزي|用英语|(?:reply|answer|respond) in English/i.test(
+        question,
+      )
+    )
+      return "en";
+    if (/بالعربي|用阿拉伯语|(?:reply|answer|respond) in Arabic/i.test(question))
+      return "ar";
+    if (/\p{Script=Han}/u.test(question)) return "zh";
+    if (/\p{Script=Arabic}/u.test(question)) return "ar";
+    if (/[a-z]/i.test(question)) return "en";
+    return fallback;
+  }
+
+  function answer(q, l = questionLanguage(q)) {
     const k = intent(q),
-      l = lang(),
       t = T[l];
     const unknown = {
       ar: "ما عندي معلومات مؤكدة عن هذا السؤال. للتأكد تواصل مباشرة مع الشركة: ",
@@ -347,20 +380,53 @@ function intent(s) {
     toggle = $("#chatToggle"),
     log = $("#chatMessages"),
     input = $("#chatInput"),
-    suggest = $("#chatSuggestions");
+    suggest = $("#chatSuggestions"),
+    submit = $("#chatForm button"),
+    chatStatus = $("#chatStatus");
+  const agent = createCompanyChat("agent_1801m8p9by4pfhxbf1m22p6g3as8");
+  let sending = false;
+  let lastLanguage;
+  let status = "status";
+
+  function setStatus(next) {
+    status = next;
+    chatStatus.textContent = ui[lang()][status];
+  }
+
+  function setSending(active) {
+    sending = active;
+    submit.disabled = active;
+    suggest.querySelectorAll("button").forEach((button) => {
+      button.disabled = active;
+    });
+  }
   function append(text, who) {
     const d = document.createElement("div");
     d.className = "chat-bubble " + who;
+    d.dir = "auto";
     d.textContent = text;
     log.append(d);
     log.scrollTop = log.scrollHeight;
   }
-  function send(q) {
-    q = q.trim();
-    if (!q) return;
+  async function send(question) {
+    const q = question.trim();
+    if (!q || sending) return;
     append(q, "user");
-    append(answer(q), "bot");
     input.value = "";
+    setSending(true);
+    setStatus("working");
+    const language = questionLanguage(q, lastLanguage || lang());
+    lastLanguage = language;
+    try {
+      append(await agent.ask(q, language), "bot");
+      setStatus("status");
+    } catch {
+      const copy = ui[language];
+      append(copy.fallbackMessage + "\n\n" + answer(q, language), "bot");
+      setStatus("limited");
+    } finally {
+      setSending(false);
+    }
   }
   function open(v) {
     panel.hidden = !v;
@@ -384,12 +450,14 @@ function intent(s) {
     $$("[data-x]").forEach(
       (el) => (el.textContent = u[el.dataset.x] || el.textContent),
     );
+    setStatus(status);
     input.placeholder = u.placeholder;
     suggest.replaceChildren();
     u.suggest.forEach((q) => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = q;
+      b.disabled = sending;
       b.onclick = () => send(q);
       suggest.append(b);
     });

@@ -17,9 +17,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=7" />
-    <link rel="stylesheet" href="corporate.css?v=7" />
+    <link rel="stylesheet" href="corporate.css?v=9" />
     <script defer src="app.js?v=8"></script>
-    <script defer src="corporate.js?v=8"></script>
+    <script defer src="agent-chat.js?v=1"></script>
+    <script defer src="corporate.js?v=9"></script>
   </head>
   <body>
     <dialog id="welcome" class="welcome" aria-labelledby="welcome-title">
@@ -586,19 +587,14 @@
             stroke-width="3"
             stroke-linecap="round"
           /></svg
-        ><span data-x="assistant">مساعد الشركة</span>
+        ><span data-x="assistant">المساعد الذكي</span>
       </button>
-      <div
-        id="chatPanel"
-        class="chat-panel"
-        aria-label="Company assistant"
-        hidden
-      >
+      <div id="chatPanel" class="chat-panel" aria-label="المساعد الذكي" hidden>
         <div class="chat-head">
           <div class="chat-avatar">JG</div>
           <div>
-            <strong data-x="assistant">مساعد الشركة</strong
-            ><small data-x="status">إجابات من معلومات الشركة</small>
+            <strong data-x="assistant">المساعد الذكي</strong
+            ><small id="chatStatus" role="status">عربي · English · 中文</small>
           </div>
           <button type="button" id="chatClose" aria-label="Close chat">
             ×
@@ -615,12 +611,17 @@
           <input
             type="text"
             id="chatInput"
-            maxlength="500"
+            dir="auto"
+            aria-describedby="chatPrivacy"
+            maxlength="1200"
             autocomplete="off"
             aria-label="Ask a question"
             placeholder="اكتب سؤالك..."
           /><button type="submit" aria-label="Send">↑</button>
         </form>
+        <p class="chat-privacy" id="chatPrivacy" data-x="privacy">
+          تُرسل رسائلك إلى ElevenLabs لتوليد الرد.
+        </p>
         <div class="chat-foot">
           <a href="tel:+972599128888" data-x="call">اتصل بنا</a><span>·</span
           ><a href="mailto:ramighanem189@gmail.com" data-x="email"
