@@ -172,6 +172,10 @@ var T = {
   },
 };
 Object.assign(T.ar, {
+  skipWelcome: "تخطّي الترحيب",
+  ramiTwo: "رامي ماركت ٢",
+  branchOneAlt: "واجهة رامي ماركت في الميدان",
+  branchTwoAlt: "واجهة رامي ماركت ٢ عند مفترق الشعراوية",
   topline: "شركة فلسطينية للتجارة والاستيراد",
   quote: "استفسر عن التوريد",
   serviceIntro: "من الاستيراد والتوريد إلى المنتجات والمتاجر.",
@@ -179,6 +183,10 @@ Object.assign(T.ar, {
   routeText: "الاستيراد والتوريد والتجزئة ضمن أعمال مترابطة.",
 });
 Object.assign(T.en, {
+  skipWelcome: "Skip welcome",
+  ramiTwo: "Rami Market 2",
+  branchOneAlt: "Rami Market storefront in Al-Maidan",
+  branchTwoAlt: "Rami Market 2 storefront at the Sha’rawiya junction",
   topline: "Palestinian trading and import company",
   quote: "Trade enquiry",
   serviceIntro: "From importing and supply to products and retail.",
@@ -186,6 +194,10 @@ Object.assign(T.en, {
   routeText: "Import, supply and retail within a connected business.",
 });
 Object.assign(T.zh, {
+  skipWelcome: "跳过欢迎画面",
+  ramiTwo: "拉米超市 2 号店",
+  branchOneAlt: "中心广场的拉米超市门面",
+  branchTwoAlt: "沙拉维亚路口的拉米超市 2 号店门面",
   topline: "巴勒斯坦贸易进口公司",
   quote: "贸易咨询",
   serviceIntro: "从进口、供应到产品和零售。",
@@ -193,6 +205,10 @@ Object.assign(T.zh, {
   routeText: "进口、供应和零售相互连接。",
 });
 Object.assign(T.ar, {
+  skipWelcome: "تخطّي الترحيب",
+  ramiTwo: "رامي ماركت ٢",
+  branchOneAlt: "واجهة رامي ماركت في الميدان",
+  branchTwoAlt: "واجهة رامي ماركت ٢ عند مفترق الشعراوية",
   photoNote: "صورة توضيحية",
   photosNote: "الصور توضيحية",
   packagingPhoto: "شاهد صورة عبوات هاتلو الأصلية",
@@ -217,6 +233,10 @@ Object.assign(T.ar, {
   palestine: "فلسطين",
 });
 Object.assign(T.en, {
+  skipWelcome: "Skip welcome",
+  ramiTwo: "Rami Market 2",
+  branchOneAlt: "Rami Market storefront in Al-Maidan",
+  branchTwoAlt: "Rami Market 2 storefront at the Sha’rawiya junction",
   photoNote: "Illustrative photo",
   photosNote: "Illustrative photos",
   packagingPhoto: "See the original Hatlo packaging photo",
@@ -242,6 +262,10 @@ Object.assign(T.en, {
   palestine: "Palestine",
 });
 Object.assign(T.zh, {
+  skipWelcome: "跳过欢迎画面",
+  ramiTwo: "拉米超市 2 号店",
+  branchOneAlt: "中心广场的拉米超市门面",
+  branchTwoAlt: "沙拉维亚路口的拉米超市 2 号店门面",
   photoNote: "示意照片",
   photosNote: "示意照片",
   packagingPhoto: "查看 Hatlo 原包装照片",
@@ -341,6 +365,40 @@ Object.assign(T.zh, {
       { rootMargin: "-30% 0px -55% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
+  }
+
+  const welcome = document.querySelector("#welcome");
+  const brand = document.querySelector(".brand");
+  const directEntry = !location.hash || location.hash === "#home";
+  if (directEntry && typeof welcome.showModal === "function") {
+    const reducedMotion = matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    welcome.showModal();
+    const timer = setTimeout(() => welcome.close(), reducedMotion ? 900 : 1900);
+
+    document.querySelector("#skipWelcome").addEventListener("click", () => {
+      welcome.close();
+      brand.focus({ preventScroll: true });
+    });
+    welcome.addEventListener("animationend", (event) => {
+      if (
+        event.target === welcome &&
+        event.animationName === "welcome-screen"
+      ) {
+        welcome.close();
+      }
+    });
+    welcome.addEventListener(
+      "close",
+      () => {
+        clearTimeout(timer);
+        brand.classList.add("brand-ready");
+      },
+      { once: true },
+    );
+  } else {
+    brand.classList.add("brand-ready");
   }
 
   const gallery = document.querySelector("#gallery");

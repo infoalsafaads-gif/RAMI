@@ -16,12 +16,23 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
-    <link rel="stylesheet" href="corporate.css?v=6" />
-    <script defer src="app.js?v=6"></script>
-    <script defer src="corporate.js?v=6"></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="corporate.css?v=7" />
+    <script defer src="app.js?v=7"></script>
+    <script defer src="corporate.js?v=7"></script>
   </head>
   <body>
+    <dialog id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-content" dir="ltr" lang="en">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h2 id="welcome-title">Welcome</h2>
+        <p>Jamal Ghanem</p>
+      </div>
+      <button id="skipWelcome" type="button" data-i="skipWelcome" autofocus>
+        تخطّي الترحيب
+      </button>
+    </dialog>
+
     <a class="skip-link" href="#content" data-i="skipContent"
       >انتقل إلى المحتوى</a
     >
@@ -39,23 +50,13 @@
         </div>
       </div>
       <div class="hb">
-        <a class="brand" href="#home"
-          ><svg width="30" height="26" viewBox="0 0 100 88" aria-hidden="true">
-            <circle cx="9" cy="38" r="8" fill="#b8923a" />
-            <path
-              d="M52 4h36l-12 12h-6v40q0 22-26 24H8l14-14h14q12 0 12-10z"
-              fill="#0f2038"
-            />
-            <path
-              d="M60 24h34v34q0 18-18 18H68q-8 0-8-8z M72 36v26h4q6 0 6-6V36z"
-              fill="#b8923a"
-              fill-rule="evenodd"
-            /></svg
-          ><span class="brandtype"
-            ><strong data-i="brand">جمال غانم</strong
-            ><small>JAMAL GHANEM COMPANY</small></span
-          ></a
-        >
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brandtype">
+            <strong data-i="brand">جمال غانم</strong>
+            <small>JAMAL GHANEM COMPANY</small>
+          </span>
+        </a>
         <nav id="navigation">
           <a href="#home" data-i="n0">الرئيسية</a
           ><a href="#about" data-i="n1">من نحن</a
@@ -408,16 +409,40 @@
             تسوّق من فرع الميدان أو فرع الشارع الرئيسي في دير الغصون.
           </p>
           <div class="br">
-            <div>
-              <small data-i="b1">الفرع الأول</small>
-              <h3 data-i="rT">رامي ماركت</h3>
-              <p data-i="b1p">دير الغصون، الميدان</p>
-            </div>
-            <div>
-              <small data-i="b2">الفرع الثاني</small>
-              <h3 data-i="rT">رامي ماركت</h3>
-              <p data-i="b2p">دير الغصون، الشارع الرئيسي، مفترق الشعراوية</p>
-            </div>
+            <article class="branch">
+              <div class="branch-photo branch-photo-first">
+                <img
+                  src="assets/rami-storefronts.jpg"
+                  width="900"
+                  height="1272"
+                  loading="lazy"
+                  alt="واجهة رامي ماركت في الميدان"
+                  data-i-alt="branchOneAlt"
+                />
+              </div>
+              <div class="branch-copy">
+                <small data-i="b1">الفرع الأول</small>
+                <h3 data-i="rT">رامي ماركت</h3>
+                <p data-i="b1p">دير الغصون، الميدان</p>
+              </div>
+            </article>
+            <article class="branch">
+              <div class="branch-photo branch-photo-second">
+                <img
+                  src="assets/rami-storefronts.jpg"
+                  width="900"
+                  height="1272"
+                  loading="lazy"
+                  alt="واجهة رامي ماركت ٢ عند مفترق الشعراوية"
+                  data-i-alt="branchTwoAlt"
+                />
+              </div>
+              <div class="branch-copy">
+                <small data-i="b2">الفرع الثاني</small>
+                <h3 data-i="ramiTwo">رامي ماركت ٢</h3>
+                <p data-i="b2p">دير الغصون، الشارع الرئيسي، مفترق الشعراوية</p>
+              </div>
+            </article>
           </div>
           <p class="mg" data-i="mgr">بإدارة رامي غانم</p>
         </div>
@@ -498,7 +523,10 @@
     <footer>
       <div class="in footgrid">
         <div>
-          <strong class="footbrand">JAMAL GHANEM</strong>
+          <strong class="footbrand"
+            ><span class="brand-mark" aria-hidden="true"></span>JAMAL
+            GHANEM</strong
+          >
           <p data-i="hsub">
             شركة فلسطينية تستورد المنتجات من الصين وتوزعها، وتبيعها للناس عبر
             فروع رامي ماركت.
