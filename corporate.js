@@ -87,7 +87,6 @@ function intent(s) {
       limited: "المعلومات الأساسية متاحة",
       fallbackMessage:
         "تعذّر الاتصال بالمساعد الذكي. هذا رد من معلومات الموقع المتاحة.",
-      privacy: "تُرسل رسائلك إلى ElevenLabs لتوليد الرد.",
       placeholder: "اكتب سؤالك هنا…",
       welcome:
         "أهلاً! اسألني عن جمال غانم أو اكتب سؤالاً آخر بالعربي أو الإنجليزي أو الصيني.",
@@ -124,7 +123,6 @@ function intent(s) {
       limited: "Basic information available",
       fallbackMessage:
         "The AI assistant is unavailable. This reply uses information from the website.",
-      privacy: "Your messages are sent to ElevenLabs to generate a reply.",
       placeholder: "Ask a question…",
       welcome:
         "Hi! Ask me about Jamal Ghanem or ask another question in Arabic, English, or Chinese.",
@@ -160,7 +158,6 @@ function intent(s) {
       working: "正在准备回复…",
       limited: "可查询基本信息",
       fallbackMessage: "AI 助手暂时无法连接，以下回复来自网站提供的信息。",
-      privacy: "您的消息会发送至 ElevenLabs 以生成回复。",
       placeholder: "请输入问题…",
       welcome:
         "您好！您可以用中文、阿拉伯语或英语询问贾马尔·加奈姆公司的情况，也可以提出其他问题。",
