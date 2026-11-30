@@ -16,10 +16,10 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=5" />
-    <link rel="stylesheet" href="corporate.css?v=5" />
-    <script defer src="app.js?v=5"></script>
-    <script defer src="corporate.js?v=5"></script>
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="corporate.css?v=6" />
+    <script defer src="app.js?v=6"></script>
+    <script defer src="corporate.js?v=6"></script>
   </head>
   <body>
     <a class="skip-link" href="#content" data-i="skipContent"
@@ -112,6 +112,7 @@
               >استفسر عن التوريد</a
             >
           </div>
+          <span class="photo-note" data-i="photoNote">صورة توضيحية</span>
         </div>
         <div class="hero-index">
           <div class="slide-number" dir="ltr">
@@ -171,23 +172,19 @@
               <div><b>3</b><span data-i="s2">مجالات عمل</span></div>
             </div>
           </div>
-          <div class="aboutvisual">
+          <figure class="aboutvisual">
             <img
               class="tradephoto"
               alt=""
-              src="assets/warehouse.webp"
-              width="1250"
-              height="833"
-              loading="lazy"
-            /><img
-              class="logoimg"
-              alt="Jamal Ghanem"
-              src="assets/logo.jpg"
-              width="900"
-              height="507"
+              src="assets/warehouse-operations.webp"
+              width="1280"
+              height="854"
               loading="lazy"
             />
-          </div>
+            <figcaption class="photo-note" data-i="photoNote">
+              صورة توضيحية
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -198,15 +195,16 @@
             <p data-i="serviceIntro">
               من الاستيراد والتوريد إلى المنتجات والمتاجر.
             </p>
+            <p class="photo-note" data-i="photosNote">الصور توضيحية</p>
           </div>
           <div class="sl">
             <article class="sv" id="import">
               <img
                 class="service-photo"
-                src="assets/port.webp"
+                src="assets/port-terminal-small.webp"
                 alt=""
-                width="800"
-                height="500"
+                width="900"
+                height="506"
                 loading="lazy"
               />
               <div class="service-copy">
@@ -220,10 +218,10 @@
             <article class="sv" id="supply">
               <img
                 class="service-photo"
-                src="assets/warehouse.webp"
+                src="assets/order-dispatch.webp"
                 alt=""
-                width="800"
-                height="500"
+                width="960"
+                height="628"
                 loading="lazy"
               />
               <div class="service-copy">
@@ -237,10 +235,10 @@
             <article class="sv" id="hatlo">
               <img
                 class="service-photo"
-                src="assets/hatlo-chips.jpg"
+                src="assets/potato-chips.webp"
                 alt=""
-                width="800"
-                height="500"
+                width="1400"
+                height="1400"
                 loading="lazy"
               />
               <div class="service-copy">
@@ -256,10 +254,10 @@
             <article class="sv" id="retail">
               <img
                 class="service-photo"
-                src="assets/rami-market.jpg"
+                src="assets/grocery-aisle.webp"
                 alt=""
-                width="800"
-                height="500"
+                width="1600"
+                height="1067"
                 loading="lazy"
               />
               <div class="service-copy">
@@ -336,12 +334,21 @@
               المنتجات الغذائية
             </button>
           </div>
+          <div class="photo-links">
+            <span class="photo-note" data-i="photosNote">الصور توضيحية</span>
+            <a href="assets/hatlo-chips.jpg" data-i="packagingPhoto"
+              >شاهد صورة عبوات هاتلو الأصلية</a
+            >
+          </div>
           <div class="pj">
             <figure class="pi p1" data-category="retail">
               <img
-                alt="Rami Market"
+                data-i-alt="aisleAlt"
+                src="assets/grocery-aisle.webp"
+                alt="رفوف مواد غذائية في متجر"
+                width="1600"
+                height="1067"
                 loading="lazy"
-                src="assets/rami-market.jpg"
               />
               <figcaption data-i="p1">رامي ماركت</figcaption>
               <button type="button" class="project-open" data-i="viewImage">
@@ -350,9 +357,12 @@
             </figure>
             <figure class="pi p2" data-category="food">
               <img
-                alt="Hatlo chips"
+                data-i-alt="chipsAlt"
+                src="assets/potato-chips.webp"
+                alt="رقائق بطاطا في وعاء خشبي"
+                width="1400"
+                height="1400"
                 loading="lazy"
-                src="assets/hatlo-chips.jpg"
               />
               <figcaption data-i="p2">شيبس هاتلو</figcaption>
               <button type="button" class="project-open" data-i="viewImage">
@@ -361,9 +371,12 @@
             </figure>
             <figure class="pi p3" data-category="food">
               <img
-                alt="Hatlo sunflower seeds"
+                data-i-alt="seedsAlt"
+                src="assets/sunflower-seeds.webp"
+                alt="وعاء من حب دوار الشمس بقشره"
+                width="1100"
+                height="825"
                 loading="lazy"
-                src="assets/hatlo-seeds.jpg"
               />
               <figcaption data-i="p3">حب دوار الشمس</figcaption>
               <button type="button" class="project-open" data-i="viewImage">
@@ -371,8 +384,15 @@
               </button>
             </figure>
             <figure class="pi p4" data-category="food">
-              <img alt="Hatlo" loading="lazy" src="assets/hatlo-range.jpg" />
-              <figcaption data-i="p4">طعم من عالم تاني</figcaption>
+              <img
+                data-i-alt="snacksAlt"
+                src="assets/snack-selection.webp"
+                alt="وعاء يضم رقائق بطاطا وسناكات"
+                width="733"
+                height="1100"
+                loading="lazy"
+              />
+              <figcaption data-i="p4">تشكيلة السناكات</figcaption>
               <button type="button" class="project-open" data-i="viewImage">
                 عرض الصورة
               </button>
@@ -513,6 +533,7 @@
       <button id="closeGallery" type="button" aria-label="Close">×</button
       ><img alt="" id="gallery-image" />
       <p id="gallery-caption"></p>
+      <span class="photo-note" data-i="photoNote">صورة توضيحية</span>
     </dialog>
     <div class="jg-chat">
       <button

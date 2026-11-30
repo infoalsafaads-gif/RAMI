@@ -193,6 +193,14 @@ Object.assign(T.zh, {
   routeText: "进口、供应和零售相互连接。",
 });
 Object.assign(T.ar, {
+  photoNote: "صورة توضيحية",
+  photosNote: "الصور توضيحية",
+  packagingPhoto: "شاهد صورة عبوات هاتلو الأصلية",
+  p4: "تشكيلة السناكات",
+  aisleAlt: "رفوف مواد غذائية في متجر",
+  chipsAlt: "رقائق بطاطا في وعاء خشبي",
+  seedsAlt: "وعاء من حب دوار الشمس بقشره",
+  snacksAlt: "وعاء يضم رقائق بطاطا وسناكات",
   h1: "من الصين إلى فلسطين",
   pT: "علاماتنا وأعمالنا",
   bT: "فروع رامي ماركت",
@@ -209,6 +217,14 @@ Object.assign(T.ar, {
   palestine: "فلسطين",
 });
 Object.assign(T.en, {
+  photoNote: "Illustrative photo",
+  photosNote: "Illustrative photos",
+  packagingPhoto: "See the original Hatlo packaging photo",
+  p4: "Snack selection",
+  aisleAlt: "Shelves of groceries in a store",
+  chipsAlt: "Potato chips in a wooden bowl",
+  seedsAlt: "Bowl of sunflower seeds in their shells",
+  snacksAlt: "Bowl of potato chips and snacks",
   h1: "From China to Palestine",
   pT: "Our brands and businesses",
   bT: "Rami Market branches",
@@ -226,6 +242,14 @@ Object.assign(T.en, {
   palestine: "Palestine",
 });
 Object.assign(T.zh, {
+  photoNote: "示意照片",
+  photosNote: "示意照片",
+  packagingPhoto: "查看 Hatlo 原包装照片",
+  p4: "零食组合",
+  aisleAlt: "商店里的食品货架",
+  chipsAlt: "木碗里的薯片",
+  seedsAlt: "一碗带壳葵花籽",
+  snacksAlt: "一碗薯片和零食",
   h1: "从中国到巴勒斯坦",
   pT: "我们的品牌与业务",
   bT: "拉米超市分店",
@@ -246,6 +270,7 @@ Object.assign(T.zh, {
   const root = document.documentElement;
   const languageButtons = document.querySelectorAll(".lang button");
   const localizedText = document.querySelectorAll("[data-i]");
+  const localizedImages = document.querySelectorAll("[data-i-alt]");
   const nav = document.querySelector("#navigation");
   const menu = document.querySelector("#menu");
   const navLinks = [...nav.querySelectorAll("a")];
@@ -257,6 +282,9 @@ Object.assign(T.zh, {
     root.dir = selected === "ar" ? "rtl" : "ltr";
     localizedText.forEach((element) => {
       element.textContent = strings[element.dataset.i] ?? element.textContent;
+    });
+    localizedImages.forEach((image) => {
+      image.alt = strings[image.dataset.iAlt];
     });
     languageButtons.forEach((button) => {
       button.setAttribute(
