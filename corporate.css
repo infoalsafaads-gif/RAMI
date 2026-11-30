@@ -88,7 +88,8 @@
   padding: 10px 12px;
   max-width: 90%;
   border-radius: 11px;
-  white-space: pre-line;
+  white-space: pre-wrap;
+  text-align: start;
   overflow-wrap: anywhere;
   line-height: 1.7;
 }
@@ -142,6 +143,18 @@
   border-radius: 7px;
   min-width: 40px;
   font-size: 1.25rem;
+}
+.chat-form button:disabled,
+.chat-suggestions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.chat-privacy {
+  margin: 0;
+  padding: 0 10px 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
 }
 .chat-foot {
   display: flex;

@@ -13,3 +13,7 @@ The website uses illustrative photographs under the [Pexels License](https://www
 - [Potato chips](https://www.pexels.com/photo/potato-chips-on-brown-wooden-bowl-6485538/)
 - [Sunflower seeds](https://www.pexels.com/photo/a-sunflower-seeds-on-a-bowl-9186961/)
 - [Snack selection](https://www.pexels.com/photo/bowl-with-tasty-chips-and-snacks-6696934/)
+
+## Website assistant
+
+The text chat opens an ElevenLabs Agents session when a visitor sends a question. The public agent ID in `corporate.js` identifies a separate configuration for this website. Its allowed origin is `infoalsafaads-gif.github.io`. No secret is embedded in the site. Maintain verified branch, product, and contact facts in the agent instructions when they change. If the service is unavailable, the site shows its basic company answers.
