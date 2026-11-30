@@ -149,13 +149,6 @@
   opacity: 0.6;
   cursor: wait;
 }
-.chat-privacy {
-  margin: 0;
-  padding: 0 10px 6px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  text-align: center;
-}
 .chat-foot {
   display: flex;
   justify-content: center;
