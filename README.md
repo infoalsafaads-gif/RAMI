@@ -1,6 +1,6 @@
 # Jamal Ghanem Company
 
-Static trilingual corporate website. GitHub Pages serves the site from the root of `main`. No build step is required.
+Static trilingual corporate website at [jamalghanem.co](https://jamalghanem.co/). GitHub Pages serves the site from the root of `main` and uses the root `CNAME` for the custom domain. No build step is required.
 
 ## Photography
 
@@ -16,4 +16,4 @@ The website uses illustrative photographs under the [Pexels License](https://www
 
 ## Website assistant
 
-The text chat opens an ElevenLabs Agents session when a visitor sends a question. The public agent ID in `corporate.js` identifies a separate configuration for this website. Its allowed origin is `infoalsafaads-gif.github.io`. No secret is embedded in the site. Maintain verified branch, product, and contact facts in the agent instructions when they change. If the service is unavailable, the site shows its basic company answers.
+The text chat opens an ElevenLabs Agents session when a visitor sends a question. The public agent ID in `corporate.js` identifies a separate configuration for this website. The agent allows `jamalghanem.co`, `www.jamalghanem.co`, and `infoalsafaads-gif.github.io`. No secret is embedded in the site. Maintain verified branch, product, and contact facts in the agent instructions when they change. If the service is unavailable, the site shows its basic company answers.

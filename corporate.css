@@ -27,10 +27,12 @@
 }
 .chat-panel {
   width: min(360px, calc(100vw - 30px));
+  max-block-size: calc(100dvh - 109px);
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 15px;
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--surface);
   box-shadow: 0 16px 65px #0005;
   color: var(--ink);
@@ -173,8 +175,7 @@ html[data-theme="dark"] .chat-foot a {
   }
   .chat-panel {
     bottom: 3.55rem;
-    max-height: calc(100dvh - 5rem);
-    overflow: auto;
+    max-block-size: calc(100dvh - 5rem);
   }
   .chat-messages {
     height: min(220px, 29dvh);

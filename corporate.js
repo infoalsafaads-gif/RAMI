@@ -352,6 +352,7 @@ function intent(s) {
   let sending = false;
   let lastLanguage;
   let status = "status";
+  let greeting;
 
   function setStatus(next) {
     status = next;
@@ -372,6 +373,7 @@ function intent(s) {
     d.textContent = text;
     log.append(d);
     log.scrollTop = log.scrollHeight;
+    return d;
   }
   async function send(question) {
     const q = question.trim();
@@ -397,7 +399,7 @@ function intent(s) {
     panel.hidden = !v;
     toggle.setAttribute("aria-expanded", String(v));
     if (v) {
-      if (!log.children.length) append(ui[lang()].welcome, "bot");
+      if (!greeting) greeting = append(ui[lang()].welcome, "bot");
       input.focus();
     } else toggle.focus();
   }
@@ -412,6 +414,7 @@ function intent(s) {
   });
   function localize() {
     const u = ui[lang()];
+    if (greeting) greeting.textContent = u.welcome;
     $$("[data-x]").forEach(
       (el) => (el.textContent = u[el.dataset.x] || el.textContent),
     );

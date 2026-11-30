@@ -1073,6 +1073,9 @@ dialog p {
     display: grid;
     position: absolute;
     inset: 100% 0 auto;
+    max-block-size: calc(100dvh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 1rem var(--gutter);
     gap: 0.3rem;
     background: var(--surface);
@@ -1094,6 +1097,9 @@ dialog p {
   }
   .topbar {
     display: none;
+  }
+  nav.open {
+    max-block-size: calc(100dvh - 5rem);
   }
   .hb {
     width: calc(100% - 1.5rem);
