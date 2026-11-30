@@ -6,6 +6,20 @@
   --line: #dce1e5;
   --deep: #0b1828;
   --gold: #dfbd7c;
+  --mark-on-dark: linear-gradient(
+    125deg,
+    #c69b55 10%,
+    #ffe6a7 46%,
+    #d6ad68 70%,
+    #f7d895 100%
+  );
+  --mark-palette: linear-gradient(
+    125deg,
+    #563311 10%,
+    #936127 46%,
+    #614015 70%,
+    #805421 100%
+  );
   --accent: #77501f;
   --blue: #24567a;
   --gutter: clamp(1rem, 5vw, 5rem);
@@ -15,6 +29,7 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --mark-palette: var(--mark-on-dark);
   --surface: #101e30;
   --paper: #16263a;
   --ink: #f3f5f6;
@@ -131,12 +146,35 @@ nav a,
   gap: 0.75rem;
   flex: none;
 }
-.brand svg {
-  width: 2.7rem;
-  height: auto;
+.brand-mark {
+  flex: none;
+  display: block;
+  inline-size: 2.8rem;
+  aspect-ratio: 404 / 302;
+  background: var(--mark-palette) 0 50% / 230% 100%;
+  mask: url(assets/jg-mark.svg) center / contain no-repeat;
 }
-.brand svg path:first-of-type {
-  fill: var(--ink);
+.brand .brand-mark {
+  transition:
+    background-position 0.65s ease,
+    transform 0.3s ease;
+}
+.brand.brand-ready .brand-mark {
+  animation: brand-arrival 0.62s ease both;
+}
+.brand:is(:hover, :focus-visible) .brand-mark {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+}
+@keyframes brand-arrival {
+  from {
+    opacity: 0.55;
+    scale: 0.86;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 .brandtype {
   display: grid;
@@ -732,11 +770,41 @@ main > section.routeband {
 .cb {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.br > div {
+.branch {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--gold);
-  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-block-end: 3px solid var(--gold);
+  padding: clamp(0.55rem, 1.25vw, 1rem);
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+}
+.branch-photo {
+  position: relative;
+  aspect-ratio: 365 / 334;
+  overflow: hidden;
+  background: var(--deep);
+}
+/* Both windows show 365 × 334 pixels of the same 900 × 1272 source. */
+.branch-photo img {
+  position: absolute;
+  width: calc(900 / 365 * 100%);
+  max-width: none;
+  height: auto;
+  left: calc(var(--crop-x) * -100% / 365);
+  top: calc(var(--crop-y) * -100% / 334);
+}
+.branch-photo-first {
+  --crop-x: 482;
+  --crop-y: 635;
+}
+.branch-photo-second {
+  --crop-x: 53;
+  --crop-y: 628;
+}
+.branch-copy {
+  min-width: 0;
 }
 .br small,
 .mg {
@@ -819,6 +887,15 @@ footer {
 .footgrid strong {
   color: white;
 }
+.footbrand {
+  --mark-palette: var(--mark-on-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.footbrand .brand-mark {
+  inline-size: 1.9rem;
+}
 .footgrid p {
   margin: 0;
 }
@@ -877,6 +954,101 @@ dialog p {
   margin: 0.45rem 0 0;
 }
 
+.welcome {
+  --mark-palette: var(--mark-on-dark);
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background:
+    radial-gradient(ellipse at center, #1b3144, transparent 66%), #081522;
+  color: #fff9ee;
+  text-align: center;
+}
+.welcome[open] {
+  display: grid;
+  place-items: center;
+  animation: welcome-screen 1.8s ease both;
+}
+.welcome::backdrop {
+  background: transparent;
+}
+.welcome-content {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.welcome .brand-mark {
+  inline-size: clamp(6rem, 22vw, 11rem);
+  margin-bottom: 0.75rem;
+  animation: welcome-mark 1.15s ease-out both;
+}
+.welcome h2 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  margin: 0;
+  animation: welcome-word 0.55s 0.24s ease-out both;
+}
+.welcome p {
+  color: #dfbd7c;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  animation: welcome-word 0.55s 0.38s ease-out both;
+}
+.welcome button {
+  position: absolute;
+  inset-block-start: max(1rem, env(safe-area-inset-top));
+  inset-inline-end: 1rem;
+  color: #fff9ee;
+  background: #152638;
+  border-color: #816a48;
+  padding: 0.55rem 0.9rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.welcome button:hover {
+  background: #283d53;
+}
+@keyframes welcome-mark {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem) scale(0.8);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    background-position: 100% 50%;
+  }
+}
+@keyframes welcome-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes welcome-screen {
+  0%,
+  82% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 83rem) {
   .nav-cta {
     display: none;
@@ -930,8 +1102,8 @@ dialog p {
   .brand {
     gap: 0.4rem;
   }
-  .brand svg {
-    width: 2.1rem;
+  .brand .brand-mark {
+    inline-size: 2.1rem;
   }
   .brandtype strong {
     font-size: 0.9rem;
@@ -1016,8 +1188,8 @@ dialog p {
     max-width: 6.5rem;
     white-space: normal;
   }
-  .brand svg {
-    width: 1.7rem;
+  .brand .brand-mark {
+    inline-size: 1.7rem;
   }
   .sl {
     grid-template-columns: 1fr;
@@ -1030,6 +1202,16 @@ dialog p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .welcome[open],
+  .welcome .brand-mark,
+  .welcome h2,
+  .welcome p,
+  .brand.brand-ready .brand-mark {
+    animation: none;
+  }
+  .brand:is(:hover, :focus-visible) .brand-mark {
+    transform: none;
   }
   *,
   *::before,
