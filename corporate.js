@@ -66,18 +66,6 @@ function intent(s) {
     $$ = (s) => [...document.querySelectorAll(s)],
     root = document.documentElement,
     hero = $(".hero"),
-    safeGet = (k) => {
-      try {
-        return localStorage.getItem(k);
-      } catch {
-        return null;
-      }
-    },
-    safeSet = (k, v) => {
-      try {
-        localStorage.setItem(k, v);
-      } catch {}
-    },
     lang = () => (["ar", "en", "zh"].includes(root.lang) ? root.lang : "ar");
   const ui = {
     ar: {
@@ -101,8 +89,6 @@ function intent(s) {
       food: "المنتجات الغذائية",
       call: "اتصل بنا",
       email: "البريد الإلكتروني",
-      day: "الوضع النهاري",
-      night: "الوضع الليلي",
       slides: [
         [
           "أعمالنا · رامي ماركت",
@@ -137,8 +123,6 @@ function intent(s) {
       food: "Food products",
       call: "Call us",
       email: "Email",
-      day: "Light mode",
-      night: "Dark mode",
       slides: [
         [
           "Our business · Rami Market",
@@ -172,8 +156,6 @@ function intent(s) {
       food: "食品",
       call: "电话",
       email: "电子邮件",
-      day: "浅色模式",
-      night: "深色模式",
       slides: [
         ["我们的业务 · 拉米超市", "代尔古松的拉米超市", "代尔古松的两家门店。"],
         [
@@ -235,25 +217,14 @@ function intent(s) {
     };
     return answers[k] || answers.unknown;
   }
-  let theme = safeGet("jg-theme") === "dark" ? "dark" : "light";
-  const themeBtn = $("#themeToggle");
-  function setTheme(v) {
-    theme = v;
-    root.dataset.theme = v;
-    safeSet("jg-theme", v);
-    themeBtn.textContent = v === "dark" ? "☀" : "☾";
-    themeBtn.title = ui[lang()][v === "dark" ? "day" : "night"];
-    themeBtn.setAttribute("aria-label", themeBtn.title);
-    themeBtn.setAttribute("aria-pressed", String(v === "dark"));
-  }
-  themeBtn.addEventListener("click", () =>
-    setTheme(theme === "dark" ? "light" : "dark"),
-  );
-  setTheme(theme);
   const slides = [
     { target: "#services", label: "exploreServices" },
     { target: "#business", label: "viewBranches", photo: $(".p1 img").src },
-    { target: "#projects", label: "viewProducts", photo: $(".p2 img").src },
+    {
+      target: "hatlo.html#products",
+      label: "viewProducts",
+      photo: $(".p2 img").src,
+    },
   ];
   const controls = $$(".slide-controls button[data-slide]");
   const slideAction = $("#slideAction");
@@ -267,7 +238,6 @@ function intent(s) {
       slide: "الشريحة",
       play: "تشغيل العرض",
       pause: "إيقاف العرض مؤقتاً",
-      menu: "القائمة",
       close: "إغلاق",
       ask: "اسأل مساعد الشركة",
       send: "إرسال",
@@ -280,7 +250,6 @@ function intent(s) {
       slide: "Slide",
       play: "Play slideshow",
       pause: "Pause slideshow",
-      menu: "Menu",
       close: "Close",
       ask: "Ask the company assistant",
       send: "Send",
@@ -293,7 +262,6 @@ function intent(s) {
       slide: "幻灯片",
       play: "播放幻灯片",
       pause: "暂停幻灯片",
-      menu: "菜单",
       close: "关闭",
       ask: "向公司助手提问",
       send: "发送",
@@ -464,7 +432,6 @@ function intent(s) {
     controls.forEach((button, index) =>
       button.setAttribute("aria-label", l.slide + " " + (index + 1)),
     );
-    $("#menu").setAttribute("aria-label", l.menu);
     $("#closeGallery").setAttribute("aria-label", l.close);
     $("#chatClose").setAttribute("aria-label", l.close);
     $("#chatForm button").setAttribute("aria-label", l.send);
@@ -477,7 +444,6 @@ function intent(s) {
         .querySelector("button")
         .setAttribute("aria-label", l.more + " " + caption);
     });
-    setTheme(theme);
     show(slide);
     updatePause();
   }
