@@ -44,6 +44,10 @@
 @keyframes jg-logo-scale{from{transform:scale(.91)}to{transform:scale(1)}}
 @keyframes jg-intro-name{0%,48%{opacity:0;transform:translateY(8px)}85%,100%{opacity:1;transform:translateY(0)}}
 @keyframes jg-intro-out{0%,83%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.jg-intro svg,.jg-intro:before,.jg-intro-name{animation:none}.jg-intro svg path,.jg-intro svg circle{animation:none;fill-opacity:1;stroke-dashoffset:0}.jg-intro{animation:jg-intro-static 3s step-end both}}
+@media(prefers-reduced-motion:reduce){.jg-intro svg,.jg-intro:before,.jg-intro-name{animation:none}.jg-intro svg path,.jg-intro svg circle{animation:none;fill-opacity:1;stroke-dashoffset:0}.jg-intro{animation:jg-intro-static 3s step-end both!important}}
 @keyframes jg-intro-static{0%{visibility:visible}100%{visibility:hidden;opacity:0}}
 @media(max-width:600px){.jg-intro{gap:18px}.jg-intro svg{width:clamp(130px,46vw,200px)}}
+
+/* Fail open when animation support is absent; the website must stay accessible. */
+@supports not (animation-name:jg-intro-out){.jg-intro{display:none}}
+.jg-intro[hidden]{display:none!important}
