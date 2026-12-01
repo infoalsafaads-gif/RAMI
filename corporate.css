@@ -30,15 +30,20 @@
 @media(max-width:43rem){.chat-toggle{width:48px;height:48px;padding:0;justify-content:center}.chat-toggle>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
 .chat-form button{min-width:60px;flex:none;white-space:nowrap;font-size:1rem;padding:.5rem .7rem}
 
-/* Three-second brand reveal; CSS-only, non-blocking and motion-safe. */
-.jg-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:24px;background:#081321;color:#d9b56d;pointer-events:none;animation:jg-intro-out 3s linear both}
-.jg-intro svg{width:clamp(150px,42vw,240px);height:auto;overflow:visible}
-.jg-intro svg path,.jg-intro svg circle{fill:transparent;stroke:#d9b56d;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jg-intro-draw 2.25s ease-in-out both}
+/* Cinematic three-second brand reveal */
+.jg-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#24364b 0%,#101e30 35%,#050b14 76%);color:#e7c68b;pointer-events:none;animation:jg-intro-out 3s both}
+.jg-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#d9b56d24,transparent 52%);animation:jg-halo 2.7s ease both}
+.jg-intro svg{position:relative;width:clamp(150px,42vw,240px);height:auto;overflow:visible;animation:jg-logo-scale 2.8s ease-out both;filter:drop-shadow(0 5px 12px #0008)}
+.jg-intro svg path,.jg-intro svg circle{fill:url(#jg-intro-gold);fill-opacity:0;stroke:#f5dba5;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jg-intro-draw 2.05s cubic-bezier(.35,0,.2,1) both}
+.jg-intro svg circle{animation-delay:.18s}
 .jg-intro svg path:last-child{animation-delay:.12s}
-.jg-intro-name{font-size:clamp(15px,3vw,22px);font-weight:600;letter-spacing:.16em;animation:jg-intro-name 2.5s ease both}
-@keyframes jg-intro-draw{0%{stroke-dashoffset:1;fill:transparent}65%{stroke-dashoffset:0;fill:transparent}100%{stroke-dashoffset:0;fill:#d9b56d}}
-@keyframes jg-intro-name{0%,45%{opacity:0;transform:translateY(8px)}85%,100%{opacity:1;transform:translateY(0)}}
+.jg-intro-name{position:relative;font-size:clamp(14px,3vw,22px);font-weight:600;letter-spacing:.24em;animation:jg-intro-name 2.5s ease both}
+.jg-intro-name:after{content:"";display:block;width:48px;height:1px;margin:13px auto 0;background:linear-gradient(90deg,transparent,#e7c68b,transparent)}
+@keyframes jg-intro-draw{0%{stroke-dashoffset:1;fill-opacity:0}65%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke-width:.6}}
+@keyframes jg-halo{0%{opacity:0;transform:scale(.7)}70%,100%{opacity:1;transform:scale(1.15)}}
+@keyframes jg-logo-scale{from{transform:scale(.91)}to{transform:scale(1)}}
+@keyframes jg-intro-name{0%,48%{opacity:0;transform:translateY(8px)}85%,100%{opacity:1;transform:translateY(0)}}
 @keyframes jg-intro-out{0%,83%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.jg-intro svg path,.jg-intro svg circle{animation:none;fill:#d9b56d;stroke-dashoffset:0}.jg-intro-name{animation:none}.jg-intro{animation:jg-intro-static 3s step-end both}}
+@media(prefers-reduced-motion:reduce){.jg-intro svg,.jg-intro:before,.jg-intro-name{animation:none}.jg-intro svg path,.jg-intro svg circle{animation:none;fill-opacity:1;stroke-dashoffset:0}.jg-intro{animation:jg-intro-static 3s step-end both}}
 @keyframes jg-intro-static{0%{visibility:visible}100%{visibility:hidden;opacity:0}}
 @media(max-width:600px){.jg-intro{gap:18px}.jg-intro svg{width:clamp(130px,46vw,200px)}}
