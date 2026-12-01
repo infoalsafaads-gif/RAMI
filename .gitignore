@@ -1,0 +1,7 @@
+dist/
+.openai/
+node_modules/
+.qa/
+__pycache__/
+*.pyc
+reports/
