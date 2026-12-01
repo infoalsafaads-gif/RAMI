@@ -32,11 +32,13 @@
 
 /* Three-second brand reveal; CSS-only, non-blocking and motion-safe. */
 .jg-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:24px;background:#081321;color:#d9b56d;pointer-events:none;animation:jg-intro-out 3s linear both}
-.jg-intro svg{width:clamp(110px,25vw,190px);height:auto;overflow:visible}
+.jg-intro svg{width:clamp(150px,42vw,240px);height:auto;overflow:visible}
 .jg-intro svg path,.jg-intro svg circle{fill:transparent;stroke:#d9b56d;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jg-intro-draw 2.25s ease-in-out both}
 .jg-intro svg path:last-child{animation-delay:.12s}
 .jg-intro-name{font-size:clamp(15px,3vw,22px);font-weight:600;letter-spacing:.16em;animation:jg-intro-name 2.5s ease both}
 @keyframes jg-intro-draw{0%{stroke-dashoffset:1;fill:transparent}65%{stroke-dashoffset:0;fill:transparent}100%{stroke-dashoffset:0;fill:#d9b56d}}
 @keyframes jg-intro-name{0%,45%{opacity:0;transform:translateY(8px)}85%,100%{opacity:1;transform:translateY(0)}}
 @keyframes jg-intro-out{0%,83%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.jg-intro{display:none}}
+@media(prefers-reduced-motion:reduce){.jg-intro svg path,.jg-intro svg circle{animation:none;fill:#d9b56d;stroke-dashoffset:0}.jg-intro-name{animation:none}.jg-intro{animation:jg-intro-static 3s step-end both}}
+@keyframes jg-intro-static{0%{visibility:visible}100%{visibility:hidden;opacity:0}}
+@media(max-width:600px){.jg-intro{gap:18px}.jg-intro svg{width:clamp(130px,46vw,200px)}}
