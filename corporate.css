@@ -29,3 +29,14 @@
 @media(max-height:500px){.chat-messages{min-height:5rem;flex-shrink:0}.chat-panel{overflow:auto}.chat-suggestions{max-height:4rem}}
 @media(max-width:43rem){.chat-toggle{width:48px;height:48px;padding:0;justify-content:center}.chat-toggle>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
 .chat-form button{min-width:60px;flex:none;white-space:nowrap;font-size:1rem;padding:.5rem .7rem}
+
+/* Three-second brand reveal; CSS-only, non-blocking and motion-safe. */
+.jg-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:24px;background:#081321;color:#d9b56d;pointer-events:none;animation:jg-intro-out 3s linear both}
+.jg-intro svg{width:clamp(110px,25vw,190px);height:auto;overflow:visible}
+.jg-intro svg path,.jg-intro svg circle{fill:transparent;stroke:#d9b56d;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jg-intro-draw 2.25s ease-in-out both}
+.jg-intro svg path:last-child{animation-delay:.12s}
+.jg-intro-name{font-size:clamp(15px,3vw,22px);font-weight:600;letter-spacing:.16em;animation:jg-intro-name 2.5s ease both}
+@keyframes jg-intro-draw{0%{stroke-dashoffset:1;fill:transparent}65%{stroke-dashoffset:0;fill:transparent}100%{stroke-dashoffset:0;fill:#d9b56d}}
+@keyframes jg-intro-name{0%,45%{opacity:0;transform:translateY(8px)}85%,100%{opacity:1;transform:translateY(0)}}
+@keyframes jg-intro-out{0%,83%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.jg-intro{display:none}}
