@@ -77,7 +77,7 @@ function intent(s) {
         "تعذّر الاتصال بالمساعد الذكي. هذا رد من معلومات الموقع المتاحة.",
       placeholder: "اكتب سؤالك هنا…",
       welcome:
-        "أهلاً! اسألني عن جمال غانم أو اكتب سؤالاً آخر بالعربي أو الإنجليزي أو الصيني.",
+        "أهلاً بك! اسألني عن خدمات جمال غانم، فروع رامي ماركت أو منتجات هاتلو بالعربية أو الإنجليزية أو الصينية.",
       suggest: [
         "كيف أستورد من الصين؟",
         "وين فروع رامي ماركت؟",
@@ -111,7 +111,7 @@ function intent(s) {
         "The AI assistant is unavailable. This reply uses information from the website.",
       placeholder: "Ask a question…",
       welcome:
-        "Hi! Ask me about Jamal Ghanem or ask another question in Arabic, English, or Chinese.",
+        "Welcome! Ask about Jamal Ghanem’s services, Rami Market branches or Hatlo products in Arabic, English or Chinese.",
       suggest: [
         "How do I import from China?",
         "Where are Rami Market branches?",
@@ -144,7 +144,7 @@ function intent(s) {
       fallbackMessage: "AI 助手暂时无法连接，以下回复来自网站提供的信息。",
       placeholder: "请输入问题…",
       welcome:
-        "您好！您可以用中文、阿拉伯语或英语询问贾马尔·加奈姆公司的情况，也可以提出其他问题。",
+        "您好！您可以用中文、阿拉伯语或英语咨询公司的服务、拉米超市分店或 Hatlo 产品。",
       suggest: [
         "如何从中国进口？",
         "拉米超市分店在哪里？",
@@ -218,12 +218,14 @@ function intent(s) {
     return answers[k] || answers.unknown;
   }
   const slides = [
-    { target: "#services", label: "exploreServices" },
-    { target: "#business", label: "viewBranches", photo: $(".p1 img").src },
+    { target: "#services", label: "exploreServices", photoKind: "illustrative" },
     {
-      target: "hatlo.html#products",
-      label: "viewProducts",
-      photo: $(".p2 img").src,
+      target: "#business", label: "viewBranches",
+      photo: "assets/grocery-aisle.webp", photoKind: "illustrative",
+    },
+    {
+      target: "hatlo.html#products", label: "viewProducts",
+      photo: "assets/hatlo-chips.webp", photoKind: "actual",
     },
   ];
   const controls = $$(".slide-controls button[data-slide]");
@@ -243,6 +245,7 @@ function intent(s) {
       send: "إرسال",
       filters: "فئات المشاريع",
       more: "عرض صورة",
+      clear: "مسح المحادثة",
     },
     en: {
       prev: "Previous slide",
@@ -255,6 +258,7 @@ function intent(s) {
       send: "Send",
       filters: "Project categories",
       more: "View image of",
+      clear: "Clear conversation",
     },
     zh: {
       prev: "上一张",
@@ -267,6 +271,7 @@ function intent(s) {
       send: "发送",
       filters: "项目类别",
       more: "查看图片",
+      clear: "清除对话",
     },
   };
   let slide = 0;
@@ -274,7 +279,7 @@ function intent(s) {
 
   function show(number) {
     slide = (number + slides.length) % slides.length;
-    const { target, label, photo } = slides[slide];
+    const { target, label, photo, photoKind } = slides[slide];
     const language = lang();
     const strings = T[language];
     const [kicker, heading, description] =
@@ -285,6 +290,10 @@ function intent(s) {
     hero.querySelector(".k").textContent = kicker;
     hero.querySelector("h1").textContent = heading;
     hero.querySelector(".hc p").textContent = description;
+    const photoNote = hero.querySelector(".photo-note");
+    if (photoNote) {
+      photoNote.textContent = strings[photoKind === "actual" ? "actualPhoto" : "photoNote"];
+    }
     slideAction.href = target;
     slideAction.textContent = strings[label];
     if (photo) alternatePhoto.style.backgroundImage = 'url("' + photo + '")';
@@ -295,36 +304,55 @@ function intent(s) {
   }
 
   function updatePause() {
-    pauseButton.textContent = paused ? "▶" : "Ⅱ";
+    pauseButton.textContent = paused ? "▶" : "II";
     pauseButton.setAttribute(
       "aria-label",
       labels[lang()][paused ? "play" : "pause"],
     );
   }
 
-  $("#prevSlide").addEventListener("click", () => show(slide - 1));
-  $("#nextSlide").addEventListener("click", () => show(slide + 1));
+  let slideTimer;
+  let heroVisible = true;
+  function scheduleSlide() {
+    clearTimeout(slideTimer);
+    if (paused || !heroVisible || document.hidden || hero.matches(":hover") || hero.contains(document.activeElement)) return;
+    slideTimer = setTimeout(() => {
+      show(slide + 1);
+      scheduleSlide();
+    }, 10000);
+  }
+  function chooseSlide(number) {
+    // Leave a manually chosen slide in place so its content can be read.
+    paused = true;
+    show(number);
+    updatePause();
+    scheduleSlide();
+  }
+  $("#prevSlide").addEventListener("click", () => chooseSlide(slide - 1));
+  $("#nextSlide").addEventListener("click", () => chooseSlide(slide + 1));
   pauseButton.addEventListener("click", () => {
     paused = !paused;
     updatePause();
+    scheduleSlide();
   });
-  controls.forEach((button, index) =>
-    button.addEventListener("click", () => show(index)),
-  );
+  controls.forEach((button, index) => button.addEventListener("click", () => chooseSlide(index)));
   motion.addEventListener("change", (event) => {
     if (event.matches) paused = true;
     updatePause();
+    scheduleSlide();
   });
-  setInterval(() => {
-    if (
-      !paused &&
-      !document.hidden &&
-      !hero.matches(":hover") &&
-      !hero.contains(document.activeElement)
-    ) {
-      show(slide + 1);
-    }
-  }, 10000);
+  hero.addEventListener("pointerenter", () => clearTimeout(slideTimer));
+  hero.addEventListener("pointerleave", scheduleSlide);
+  hero.addEventListener("focusin", () => clearTimeout(slideTimer));
+  hero.addEventListener("focusout", () => requestAnimationFrame(scheduleSlide));
+  document.addEventListener("visibilitychange", scheduleSlide);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      scheduleSlide();
+    }, { threshold: 0.05 }).observe(hero);
+  }
+  scheduleSlide();
 
   const filters = $$("[data-filter]");
   const projects = $$(".pj .pi");
@@ -335,9 +363,11 @@ function intent(s) {
         option.setAttribute("aria-pressed", String(option === button)),
       );
       projects.forEach((project) => {
-        project.hidden =
-          filter !== "all" && project.dataset.category !== filter;
+        project.hidden = filter !== "all" && project.dataset.category !== filter;
       });
+      document.dispatchEvent(new CustomEvent("jg:projectsfiltered", {
+        detail: { filter, count: projects.filter((project) => !project.hidden).length },
+      }));
     });
   });
 
@@ -348,11 +378,17 @@ function intent(s) {
     suggest = $("#chatSuggestions"),
     submit = $("#chatForm button"),
     chatStatus = $("#chatStatus");
-  const agent = createCompanyChat("agent_1801m8p9by4pfhxbf1m22p6g3as8");
+  const agent = typeof createCompanyChat === "function"
+    ? createCompanyChat("agent_1801m8p9by4pfhxbf1m22p6g3as8")
+    : { ask: () => Promise.reject(new Error("The assistant is unavailable.")) };
   let sending = false;
   let lastLanguage;
   let status = "status";
   let greeting;
+  let conversationVersion = 0;
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-modal", "false");
+  log.setAttribute("aria-relevant", "additions text");
 
   function setStatus(next) {
     status = next;
@@ -362,46 +398,67 @@ function intent(s) {
   function setSending(active) {
     sending = active;
     submit.disabled = active;
+    $("#chatForm").setAttribute("aria-busy", String(active));
+    log.setAttribute("aria-busy", String(active));
     suggest.querySelectorAll("button").forEach((button) => {
       button.disabled = active;
     });
   }
-  function append(text, who) {
+  function append(text, who, language = lang()) {
     const d = document.createElement("div");
     d.className = "chat-bubble " + who;
     d.dir = "auto";
+    d.lang = language;
     d.textContent = text;
     log.append(d);
+    while (log.children.length > 50) log.firstElementChild.remove();
     log.scrollTop = log.scrollHeight;
     return d;
   }
   async function send(question) {
-    const q = question.trim();
-    if (!q || sending) return;
-    append(q, "user");
+    const q = String(question).trim();
+    const maximum = input.maxLength > 0 ? Math.min(input.maxLength, 1200) : 1200;
+    if (!q || sending || q.length > maximum) return;
+    const language = questionLanguage(q, lastLanguage || lang());
+    const currentVersion = conversationVersion;
+    append(q, "user", language);
     input.value = "";
     setSending(true);
     setStatus("working");
-    const language = questionLanguage(q, lastLanguage || lang());
     lastLanguage = language;
     try {
-      append(await agent.ask(q, language), "bot");
+      const response = await agent.ask(q, language);
+      if (currentVersion !== conversationVersion) return;
+      append(response, "bot", language);
       setStatus("status");
     } catch {
+      if (currentVersion !== conversationVersion) return;
       const copy = ui[language];
-      append(copy.fallbackMessage + "\n\n" + answer(q, language), "bot");
+      append(copy.fallbackMessage + "\n\n" + answer(q, language), "bot", language);
       setStatus("limited");
     } finally {
-      setSending(false);
+      if (currentVersion === conversationVersion) setSending(false);
     }
   }
+  function clearConversation() {
+    conversationVersion += 1;
+    agent.reset?.();
+    lastLanguage = undefined;
+    log.replaceChildren();
+    greeting = append(ui[lang()].welcome, "bot");
+    input.value = "";
+    setSending(false);
+    setStatus("status");
+    if (!panel.hidden) input.focus({ preventScroll: true });
+  }
+  $("#chatClear")?.addEventListener("click", clearConversation);
   function open(v) {
     panel.hidden = !v;
     toggle.setAttribute("aria-expanded", String(v));
     if (v) {
       if (!greeting) greeting = append(ui[lang()].welcome, "bot");
-      input.focus();
-    } else toggle.focus();
+      input.focus({ preventScroll: true });
+    } else toggle.focus({ preventScroll: true });
   }
   toggle.onclick = () => open(panel.hidden);
   $("#chatClose").onclick = () => open(false);
@@ -410,11 +467,18 @@ function intent(s) {
     send(input.value);
   });
   panel.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") open(false);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      open(false);
+    }
   });
   function localize() {
     const u = ui[lang()];
-    if (greeting) greeting.textContent = u.welcome;
+    if (greeting) {
+      greeting.textContent = u.welcome;
+      greeting.lang = lang();
+    }
     $$("[data-x]").forEach(
       (el) => (el.textContent = u[el.dataset.x] || el.textContent),
     );
@@ -437,20 +501,25 @@ function intent(s) {
     );
     $("#closeGallery").setAttribute("aria-label", l.close);
     $("#chatClose").setAttribute("aria-label", l.close);
+    const clearButton = $("#chatClear");
+    if (clearButton) {
+      clearButton.setAttribute("aria-label", l.clear);
+      clearButton.title = l.clear;
+    }
     $("#chatForm button").setAttribute("aria-label", l.send);
     $(".project-filters").setAttribute("aria-label", l.filters);
     panel.setAttribute("aria-label", u.assistant);
     input.setAttribute("aria-label", l.ask);
     projects.forEach((project) => {
-      const caption = project.querySelector("figcaption").textContent;
-      project
-        .querySelector("button")
-        .setAttribute("aria-label", l.more + " " + caption);
+      const caption = (project.querySelector(".project-title") || project.querySelector("figcaption")).textContent;
+      project.querySelector(".project-open")?.setAttribute("aria-label", l.more + " " + caption);
     });
     show(slide);
     updatePause();
   }
   localize();
-  $$(".lang button").forEach((b) => b.addEventListener("click", localize));
-  window.JGAssistant = { answer, intent };
+  document.addEventListener("jg:languagechange", localize);
+  window.addEventListener("pagehide", () => clearTimeout(slideTimer));
+  window.addEventListener("pageshow", scheduleSlide);
+  window.JGAssistant = { answer, intent, clear: clearConversation };
 })();

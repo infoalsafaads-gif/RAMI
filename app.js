@@ -26,7 +26,7 @@ var T = {
     v3t: "هاتلو · الغانم",
     v3p: "علامتنا للسناكات: شيبس بنكهات متعددة وحب دوار الشمس.",
     v4t: "البيع بالتجزئة",
-    v4p: "رامي ماركت: أكبر مجمع للتسوق في دير الغصون والشعراوية.",
+    v4p: "فرعان لرامي ماركت في دير الغصون لخدمة المنطقة.",
     pT: "مشاريعنا",
     pP: "علامات ومتاجر نعمل عليها اليوم.",
     p1: "رامي ماركت",
@@ -34,7 +34,7 @@ var T = {
     p3: "حب دوار الشمس",
     p4: "طعم من عالم تاني",
     bT: "أعمالنا",
-    bP: "رامي ماركت: أكبر مجمع للتسوق في دير الغصون والشعراوية.",
+    bP: "فرعان لرامي ماركت في دير الغصون لخدمة المنطقة.",
     rT: "رامي ماركت",
     b1: "الفرع الأول",
     b1p: "دير الغصون، الميدان",
@@ -83,7 +83,7 @@ var T = {
     v3t: "Hatlo · Al-Ghanem",
     v3p: "Our snack brand: flavored chips and sunflower seeds.",
     v4t: "Retail",
-    v4p: "Rami Market: the largest shopping complex in Deir al-Ghusun and Sha’rawiya.",
+    v4p: "Two Rami Market branches in Deir al-Ghusun serving the local area.",
     pT: "Our projects",
     pP: "The brands and stores we run today.",
     p1: "Rami Market",
@@ -91,7 +91,7 @@ var T = {
     p3: "Sunflower seeds",
     p4: "A taste from another world",
     bT: "Our business",
-    bP: "Rami Market: the largest shopping complex in Deir al-Ghusun and Sha’rawiya.",
+    bP: "Two Rami Market branches in Deir al-Ghusun serving the local area.",
     rT: "Rami Market",
     b1: "First branch",
     b1p: "Deir al-Ghusun, Al-Maidan",
@@ -140,7 +140,7 @@ var T = {
     v3t: "Hatlo · 加奈姆",
     v3p: "我们的零食品牌：多种口味薯片和葵花籽。",
     v4t: "零售",
-    v4p: "拉米超市：代尔古松和沙拉维亚最大的购物中心。",
+    v4p: "拉米超市在代尔古松设有两家分店，为当地居民服务。",
     pT: "我们的项目",
     pP: "我们目前经营的品牌和门店。",
     p1: "拉米超市",
@@ -148,7 +148,7 @@ var T = {
     p3: "葵花籽",
     p4: "来自另一个世界的味道",
     bT: "我们的业务",
-    bP: "拉米超市：代尔古松和沙拉维亚最大的购物中心。",
+    bP: "拉米超市在代尔古松设有两家分店，为当地居民服务。",
     rT: "拉米超市",
     b1: "第一分店",
     b1p: "代尔古松，中心广场（Al-Maidan）",
@@ -225,6 +225,7 @@ Object.assign(T.ar, {
     "تواصل مع شركة جمال غانم لمعرفة المنتجات المتوفّرة وأحجام العبوات وتفاصيل التوريد بالجملة.",
   hatloBack: "العودة إلى موقع جمال غانم",
   photoNote: "صورة توضيحية",
+  actualPhoto: "صورة أصلية",
   photosNote: "الصور توضيحية",
   packagingPhoto: "شاهد صورة عبوات هاتلو الأصلية",
   p4: "تشكيلة السناكات",
@@ -268,6 +269,7 @@ Object.assign(T.en, {
     "Contact Jamal Ghanem Company for current availability, pack sizes, and wholesale supply.",
   hatloBack: "Back to the Jamal Ghanem website",
   photoNote: "Illustrative photo",
+  actualPhoto: "Original photo",
   photosNote: "Illustrative photos",
   packagingPhoto: "See the original Hatlo packaging photo",
   p4: "Snack selection",
@@ -310,6 +312,7 @@ Object.assign(T.zh, {
     "如需了解现货、包装规格及批发供应详情，请联系贾马尔·加奈姆公司。",
   hatloBack: "返回贾马尔·加奈姆公司网站",
   photoNote: "示意照片",
+  actualPhoto: "原始照片",
   photosNote: "示意照片",
   packagingPhoto: "查看 Hatlo 原包装照片",
   p4: "零食组合",
@@ -333,169 +336,243 @@ Object.assign(T.zh, {
 });
 
 (() => {
+  "use strict";
   const root = document.documentElement;
   const languageButtons = document.querySelectorAll(".lang button");
-  const localizedText = document.querySelectorAll("[data-i]");
-  const localizedImages = document.querySelectorAll("[data-i-alt]");
   const nav = document.querySelector("#navigation");
   const menu = document.querySelector("#menu");
-  const navLinks = [...nav.querySelectorAll("a")];
+  const navLinks = [...(nav?.querySelectorAll("a") || [])];
   const themeButton = document.querySelector("#themeToggle");
   const isHatlo = root.dataset.page === "hatlo";
+  const isHome = !root.dataset.page || root.dataset.page === "home";
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileNavigation = matchMedia("(max-width: 67rem)");
+  const languageNames = { ar: "العربية", en: "English", zh: "中文" };
 
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    const dark = theme === "dark";
-    const strings = T[root.lang];
-    themeButton.textContent = dark ? "☀" : "☾";
-    themeButton.title = dark ? strings.dayMode : strings.nightMode;
-    themeButton.setAttribute("aria-label", themeButton.title);
-    themeButton.setAttribute("aria-pressed", String(dark));
-    try {
-      localStorage.setItem("jg-theme", theme);
-    } catch {}
+  function translate(scope = document) {
+    const strings = T[root.lang] || T.ar;
+    scope.querySelectorAll("[data-i]").forEach((element) => {
+      const value = strings[element.dataset.i];
+      if (typeof value === "string") element.textContent = value;
+    });
+    scope.querySelectorAll("[data-i-alt]").forEach((image) => {
+      const value = strings[image.dataset.iAlt];
+      if (typeof value === "string") image.alt = value;
+    });
+    scope.querySelectorAll("[data-i-placeholder]").forEach((element) => {
+      const value = strings[element.dataset.iPlaceholder];
+      if (typeof value === "string") element.placeholder = value;
+    });
+    scope.querySelectorAll("[data-i-label]").forEach((element) => {
+      const value = strings[element.dataset.iLabel];
+      if (typeof value === "string") element.setAttribute("aria-label", value);
+    });
+    if (scope === document) {
+      const title = strings[root.dataset.titleKey];
+      const summary = strings[root.dataset.descriptionKey];
+      if (typeof title === "string") document.title = title;
+      else if (isHatlo) document.title = strings.hatloName + " | " + strings.aT;
+      else if (isHome) document.title = strings.aT + " | " + strings.topline;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) {
+        if (typeof summary === "string") description.content = summary;
+        else if (isHatlo) description.content = strings.hatloIntro;
+        else if (isHome) description.content = strings.hsub;
+      }
+    }
   }
 
-  let savedTheme = "light";
+  function setTheme(theme, persist = true) {
+    root.dataset.theme = theme === "dark" ? "dark" : "light";
+    const dark = root.dataset.theme === "dark";
+    const strings = T[root.lang] || T.ar;
+    if (themeButton) {
+      themeButton.textContent = dark ? "☀" : "☾";
+      themeButton.title = dark ? strings.dayMode : strings.nightMode;
+      themeButton.setAttribute("aria-label", themeButton.title);
+      themeButton.setAttribute("aria-pressed", String(dark));
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("jg-theme", root.dataset.theme);
+      } catch {}
+    }
+  }
+
+  let savedTheme = root.dataset.theme || "light";
   try {
-    if (localStorage.getItem("jg-theme") === "dark") savedTheme = "dark";
+    const saved = localStorage.getItem("jg-theme");
+    if (saved === "dark" || saved === "light") savedTheme = saved;
   } catch {}
-  themeButton.addEventListener("click", () => {
+  themeButton?.addEventListener("click", () => {
     setTheme(root.dataset.theme === "dark" ? "light" : "dark");
   });
 
-  function setLanguage(language) {
+  function setLanguage(language, persist = true) {
     const selected = Object.hasOwn(T, language) ? language : "ar";
     const strings = T[selected];
     root.lang = selected;
     root.dir = selected === "ar" ? "rtl" : "ltr";
-    localizedText.forEach((element) => {
-      element.textContent = strings[element.dataset.i] ?? element.textContent;
-    });
-    localizedImages.forEach((image) => {
-      image.alt = strings[image.dataset.iAlt];
-    });
+    translate();
     languageButtons.forEach((button) => {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.l === selected),
-      );
+      button.type = "button";
+      button.lang = button.dataset.l;
+      button.setAttribute("aria-label", languageNames[button.dataset.l]);
+      button.setAttribute("aria-pressed", String(button.dataset.l === selected));
     });
-    menu.setAttribute("aria-label", strings.menuLabel);
-    document.title = isHatlo
-      ? strings.hatloName + " | " + strings.aT
-      : strings.aT + " | " + strings.topline;
-    document.querySelector('meta[name="description"]').content = isHatlo
-      ? strings.hatloIntro
-      : strings.hsub;
-    setTheme(root.dataset.theme || savedTheme);
-    try {
-      localStorage.setItem("lang", selected);
-    } catch {}
+    menu?.setAttribute("aria-label", strings.menuLabel);
+    setTheme(root.dataset.theme || savedTheme, false);
+    if (persist) {
+      try {
+        localStorage.setItem("lang", selected);
+      } catch {}
+    }
+    document.dispatchEvent(new CustomEvent("jg:languagechange", { detail: { language: selected } }));
   }
 
-  let savedLanguage;
+  let savedLanguage = root.lang;
   try {
-    savedLanguage = localStorage.getItem("lang");
+    savedLanguage = localStorage.getItem("lang") || savedLanguage;
   } catch {}
-  setLanguage(savedLanguage);
+  setTheme(savedTheme, false);
+  setLanguage(savedLanguage, false);
   languageButtons.forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.dataset.l));
   });
+  window.JGSite = { setLanguage, setTheme, translate };
 
-  function setMenu(open) {
+  function setMenu(open, restoreFocus = false) {
+    if (!nav || !menu) return;
     nav.classList.toggle("open", open);
     menu.setAttribute("aria-expanded", String(open));
+    if (restoreFocus) menu.focus({ preventScroll: true });
   }
 
-  menu.addEventListener("click", () =>
-    setMenu(!nav.classList.contains("open")),
-  );
-  navLinks.forEach((link) =>
-    link.addEventListener("click", () => setMenu(false)),
-  );
+  menu?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  navLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("open")) {
-      setMenu(false);
-      menu.focus();
+    if (event.key === "Escape" && nav?.classList.contains("open")) {
+      event.preventDefault();
+      setMenu(false, true);
     }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (nav?.classList.contains("open") && !nav.contains(event.target) && !menu.contains(event.target)) {
+      setMenu(false);
+    }
+  });
+  document.addEventListener("focusin", (event) => {
+    if (nav?.classList.contains("open") && !nav.contains(event.target) && !menu.contains(event.target)) {
+      setMenu(false);
+    }
+  });
+  mobileNavigation.addEventListener("change", (event) => {
+    setMenu(false, event.matches && Boolean(nav?.contains(document.activeElement)));
+  });
+
+  // Keep skip links useful to keyboard users as well as pointer users.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const id = link.hash.slice(1);
+      const target = id && document.getElementById(id);
+      if (!target) return;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    });
   });
 
   if ("IntersectionObserver" in window) {
     const sectionLinks = navLinks.filter((link) =>
-      link.getAttribute("href").startsWith("#"),
+      link.getAttribute("href").startsWith("#") && document.getElementById(link.hash.slice(1)),
     );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries.find((entry) => entry.isIntersecting);
-        if (!current) return;
-        sectionLinks.forEach((link) => {
-          const active = link.hash === "#" + current.target.id;
-          link.classList.toggle("on", active);
-          if (active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px" },
-    );
-    sectionLinks.forEach((link) =>
-      observer.observe(document.getElementById(link.hash.slice(1))),
-    );
+    const visibleSections = new Map();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleSections.set(entry.target.id, entry);
+        else visibleSections.delete(entry.target.id);
+      });
+      const current = [...visibleSections.values()].sort(
+        (a, b) => Math.abs(a.target.getBoundingClientRect().top) - Math.abs(b.target.getBoundingClientRect().top),
+      )[0];
+      if (!current) return;
+      sectionLinks.forEach((link) => {
+        const active = link.hash === "#" + current.target.id;
+        link.classList.toggle("on", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-20% 0px -55% 0px" });
+    sectionLinks.forEach((link) => observer.observe(document.getElementById(link.hash.slice(1))));
   }
 
-  const welcome = document.querySelector("#welcome");
-  const brand = document.querySelector(".brand");
-  const directEntry = !location.hash || location.hash === "#home";
-  if (directEntry && typeof welcome?.showModal === "function") {
-    const reducedMotion = matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    welcome.showModal();
-    const timer = setTimeout(() => welcome.close(), reducedMotion ? 900 : 1900);
-
-    document.querySelector("#skipWelcome").addEventListener("click", () => {
-      welcome.close();
-      brand.focus({ preventScroll: true });
-    });
-    welcome.addEventListener("animationend", (event) => {
-      if (
-        event.target === welcome &&
-        event.animationName === "welcome-screen"
-      ) {
-        welcome.close();
+  // Content remains visible if JavaScript, observers, or animation support fails.
+  if (!motion.matches && "IntersectionObserver" in window && Element.prototype.animate) {
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        reveal.unobserve(target);
+        if (!motion.matches) {
+          target.animate([
+            { opacity: 0.35, transform: "translateY(18px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ], { duration: 620, easing: "cubic-bezier(.2,.7,.2,1)" });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll("[data-reveal]").forEach((element) => reveal.observe(element));
+    motion.addEventListener("change", (event) => {
+      if (event.matches) {
+        reveal.disconnect();
+        document.querySelectorAll("[data-reveal]").forEach((element) => {
+          element.getAnimations().forEach((animation) => animation.cancel());
+        });
       }
     });
-    welcome.addEventListener(
-      "close",
-      () => {
-        clearTimeout(timer);
-        brand.classList.add("brand-ready");
-      },
-      { once: true },
-    );
-  } else {
-    brand.classList.add("brand-ready");
   }
+
+  // The brand entrance is decorative: never block content, focus, or first paint.
+  document.querySelector(".brand")?.classList.add("brand-ready");
 
   const gallery = document.querySelector("#gallery");
   if (!gallery) return;
   const galleryImage = gallery.querySelector("img");
   const galleryCaption = gallery.querySelector("p");
+  let galleryTrigger;
+  let galleryProject;
+  function updateGallery() {
+    if (!galleryProject) return;
+    const image = galleryProject.querySelector("img");
+    galleryImage.src = image.currentSrc || image.src;
+    galleryImage.alt = image.alt;
+    galleryCaption.textContent = (galleryProject.querySelector(".project-title") || galleryProject.querySelector("figcaption")).textContent;
+    const note = gallery.querySelector(".photo-note");
+    if (note) {
+      const key = galleryProject.dataset.photoKind === "actual" ? "actualPhoto" : "photoNote";
+      note.dataset.i = key;
+      note.textContent = T[root.lang][key];
+    }
+  }
   document.querySelectorAll(".project-open").forEach((button) => {
     button.addEventListener("click", () => {
-      const project = button.closest("figure");
-      const image = project.querySelector("img");
-      galleryImage.src = image.src;
-      galleryImage.alt = image.alt;
-      galleryCaption.textContent =
-        project.querySelector("figcaption").textContent;
-      gallery.showModal();
+      galleryProject = button.closest("figure");
+      if (!galleryProject || typeof gallery.showModal !== "function") return;
+      galleryTrigger = button;
+      updateGallery();
+      if (!gallery.open) gallery.showModal();
     });
   });
-  document
-    .querySelector("#closeGallery")
-    .addEventListener("click", () => gallery.close());
+  document.querySelector("#closeGallery")?.addEventListener("click", () => gallery.close());
   gallery.addEventListener("click", (event) => {
-    if (event.target === gallery) gallery.close();
+    if (event.target !== gallery) return;
+    const bounds = gallery.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      gallery.close();
+    }
   });
+  gallery.addEventListener("close", () => {
+    galleryTrigger?.focus({ preventScroll: true });
+    galleryProject = undefined;
+  });
+  document.addEventListener("jg:languagechange", updateGallery);
 })();
