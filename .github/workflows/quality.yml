@@ -1,0 +1,94 @@
+name: Website quality
+
+on:
+  push:
+    branches: [main, 'enhance/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Validate links, assets, accessibility structure and SEO metadata
+        run: python3 scripts/check_site.py --strict-seo
+
+      - name: Test chat transport and inquiry behavior without contacting providers
+        run: node --test tests/*.test.cjs
+
+      - name: Build the static production files
+        run: python3 scripts/build_site.py
+
+      - name: Install the pinned Lighthouse CLI for measurement only
+        run: npm install --prefix "$RUNNER_TEMP/jamal-lighthouse" --no-save --ignore-scripts lighthouse@13.6.0
+
+      - name: Measure the original and current homepages on mobile and desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/jamal-before" reports/lighthouse
+          git archive aa10f53e9b03034e3d3bdd3db1ab7ae778f4c58c | tar -x -C "$RUNNER_TEMP/jamal-before"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/jamal-before" > "$RUNNER_TEMP/jamal-before.log" 2>&1 &
+          before_server=$!
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/jamal-after.log" 2>&1 &
+          after_server=$!
+          trap 'kill "$before_server" "$after_server" 2>/dev/null || true' EXIT
+          for port in 4173 4174; do
+            for attempt in $(seq 1 30); do
+              if curl --fail --silent "http://127.0.0.1:$port/" > /dev/null; then break; fi
+              sleep 1
+            done
+            curl --fail --silent "http://127.0.0.1:$port/" > /dev/null
+          done
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          "$CHROME_PATH" --version
+          lighthouse_bin="$RUNNER_TEMP/jamal-lighthouse/node_modules/.bin/lighthouse"
+          "$lighthouse_bin" --version
+          failed=0
+          for version in before after; do
+            port=4173
+            if [ "$version" = after ]; then port=4174; fi
+            for device in mobile desktop; do
+              preset=()
+              if [ "$device" = desktop ]; then preset+=(--preset=desktop); fi
+              "$lighthouse_bin" "http://127.0.0.1:$port/" \
+                "${preset[@]}" \
+                --only-categories=performance,accessibility,best-practices,seo \
+                --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
+                --no-enable-error-reporting \
+                --output=json --output=html \
+                --output-path="reports/lighthouse/$version-$device" || failed=1
+            done
+          done
+          python3 scripts/summarize_lighthouse.py reports/lighthouse || failed=1
+          exit "$failed"
+
+      - name: Publish the measured reports as a workflow artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website-quality-${{ github.sha }}
+          path: reports/lighthouse/
+          if-no-files-found: warn
+          retention-days: 30
