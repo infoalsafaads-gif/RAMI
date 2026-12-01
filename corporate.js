@@ -79,7 +79,6 @@ function intent(s) {
       welcome:
         "أهلاً بك! اسألني عن خدمات جمال غانم، فروع رامي ماركت أو منتجات هاتلو بالعربية أو الإنجليزية أو الصينية.",
       suggest: [
-        "كيف أستورد من الصين؟",
         "وين فروع رامي ماركت؟",
         "ما هي منتجات هاتلو؟",
         "كيف أتواصل معكم؟",
@@ -113,7 +112,6 @@ function intent(s) {
       welcome:
         "Welcome! Ask about Jamal Ghanem’s services, Rami Market branches or Hatlo products in Arabic, English or Chinese.",
       suggest: [
-        "How do I import from China?",
         "Where are Rami Market branches?",
         "What are Hatlo products?",
         "How do I contact you?",
@@ -146,7 +144,6 @@ function intent(s) {
       welcome:
         "您好！您可以用中文、阿拉伯语或英语咨询公司的服务、拉米超市分店或 Hatlo 产品。",
       suggest: [
-        "如何从中国进口？",
         "拉米超市分店在哪里？",
         "Hatlo 有什么产品？",
         "如何联系公司？",
