@@ -118,6 +118,7 @@ nav a.on{color:var(--accent)}
 .slide-controls{display:flex;align-items:center;gap:.25rem}
 .slide-controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff45;background:#081b2c65;color:white;padding:0;border-radius:50%}
 .slide-controls button:hover{background:#ffffff20}
+.slideshow-icon{fill:currentColor}.play-symbol{display:none}#pauseSlide[data-paused="true"] .pause-symbol{display:none}#pauseSlide[data-paused="true"] .play-symbol{display:block}
 .slide-controls button[data-slide]{border:0;background:transparent}
 .slide-controls button[data-slide]::before{content:"";width:.35rem;height:.35rem;border-radius:50%;background:#ffffff80;transition:width .2s}
 .slide-controls button[data-slide][aria-pressed="true"]::before{width:1.15rem;border-radius:2px;background:var(--gold)}
