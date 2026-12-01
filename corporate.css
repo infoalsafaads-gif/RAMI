@@ -31,9 +31,9 @@
 .chat-form button{min-width:60px;flex:none;white-space:nowrap;font-size:1rem;padding:.5rem .7rem}
 
 /* Cinematic three-second brand reveal */
-.jg-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#24364b 0%,#101e30 35%,#050b14 76%);color:#e7c68b;pointer-events:none;animation:jg-intro-out 3s both}
-.jg-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#d9b56d24,transparent 52%);animation:jg-halo 2.7s ease both}
-.jg-intro svg{position:relative;width:clamp(150px,42vw,240px);height:auto;overflow:visible;animation:jg-logo-scale 2.8s ease-out both;filter:drop-shadow(0 5px 12px #0008)}
+.jg-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#24364b 0%,#101e30 35%,#050b14 76%);color:#e7c68b;pointer-events:none;animation:jg-intro-out 3s both;will-change:opacity}
+.jg-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#d9b56d24,transparent 52%);animation:jg-halo 2.7s ease both;will-change:opacity,transform}
+.jg-intro svg{position:relative;width:clamp(150px,42vw,240px);height:auto;overflow:visible;animation:jg-logo-scale 2.8s ease-out both;will-change:transform;filter:none}
 .jg-intro svg path,.jg-intro svg circle{fill:url(#jg-intro-gold);fill-opacity:0;stroke:#f5dba5;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jg-intro-draw 2.05s cubic-bezier(.35,0,.2,1) both}
 .jg-intro svg circle{animation-delay:.18s}
 .jg-intro svg path:last-child{animation-delay:.12s}
