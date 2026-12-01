@@ -222,3 +222,13 @@ function buildInquiryDraft(fields, strings) {
   const prepareButton = form.querySelector('[type="submit"]');
   if (prepareButton) prepareButton.disabled = false;
 })();
+
+// Independent splash failsafe, even if CSS animations are disabled.
+(function(){
+  const intro = document.querySelector(".jg-intro");
+  if (!intro) return;
+  const dismiss = () => { intro.hidden = true; };
+  intro.addEventListener("animationend", event => { if (event.target === intro) dismiss(); });
+  setTimeout(dismiss, 3100);
+  window.addEventListener("pageshow", event => { if (event.persisted) dismiss(); });
+})();
