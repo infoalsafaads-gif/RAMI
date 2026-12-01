@@ -347,7 +347,7 @@ Object.assign(T.zh, {
   const isHome = !root.dataset.page || root.dataset.page === "home";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const mobileNavigation = matchMedia("(max-width: 67rem)");
-  const languageNames = { ar: "العربية", en: "English", zh: "中文" };
+  const languageNames = { ar: "العربية", en: "EN — English", zh: "中文" };
 
   function translate(scope = document) {
     const strings = T[root.lang] || T.ar;

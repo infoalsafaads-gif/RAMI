@@ -304,7 +304,7 @@ function intent(s) {
   }
 
   function updatePause() {
-    pauseButton.textContent = paused ? "▶" : "II";
+    pauseButton.querySelector("[data-pause-icon]").textContent = paused ? "▶" : "II";
     pauseButton.setAttribute(
       "aria-label",
       labels[lang()][paused ? "play" : "pause"],
