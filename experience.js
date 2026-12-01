@@ -54,10 +54,10 @@ function buildInquiryDraft(fields, strings) {
       faq2Q: "أين تقع فروع رامي ماركت؟", faq2A: "الفرع الأول في دير الغصون، الميدان. والفرع الثاني في دير الغصون، الشارع الرئيسي، مفترق الشعراوية.",
       faq3Q: "هل يمكن الاستفسار عن منتجات هاتلو بالجملة؟", faq3A: "نعم، تواصل مع الشركة لمعرفة المنتجات المتوفرة وأحجام العبوات وتفاصيل التوريد. تُؤكَّد الأسعار والكميات مباشرة مع الفريق.",
       faq4Q: "ما الذي يستطيع المساعد الذكي تقديمه؟", faq4A: "يساعدك في التعرف على الشركة والخدمات والفروع بالعربية والإنجليزية والصينية. لتأكيد الأسعار والتوفر أو تقديم طلب، تواصل مع فريق الشركة.",
-      contactEyebrow: "مساحة لفكرتك القادمة", inquiryTitle: "حدّثنا عن طلبك", inquiryIntro: "اختر الخدمة واكتب التفاصيل. جهّز رسالتك، ثم أرسلها بالطريقة التي تناسبك.",
+      contactEyebrow: "مساحة لفكرتك القادمة", inquiryTitle: "حدّثنا عن طلبك", inquiryIntro: "اختر الخدمة واكتب التفاصيل، ثم انتقل مباشرة إلى واتساب.",
       fieldName: "الاسم", fieldPhone: "رقم التواصل (اختياري)", fieldService: "مجال الاهتمام", selectService: "اختر الخدمة", fieldMessage: "تفاصيل الطلب",
-      messagePlaceholder: "المنتج، الكمية التقريبية، وأي تفاصيل تساعدنا على فهم طلبك…", inquiryNote: "تُجهَّز الرسالة داخل متصفحك. لا يُرسل الطلب تلقائياً؛ تراجعه وترسله بنفسك عبر واتساب أو البريد.",
-      prepareMessage: "جهّز رسالة الطلب", draftLabel: "نص الطلب الجاهز", openWhatsApp: "فتح واتساب", openEmail: "فتح البريد", copyMessage: "نسخ الرسالة",
+      messagePlaceholder: "المنتج، الكمية التقريبية، وأي تفاصيل تساعدنا على فهم طلبك…", inquiryNote: "تفتح رسالتك جاهزة في واتساب؛ اضغط إرسال لتأكيد الطلب.",
+      prepareMessage: "إرسال عبر واتساب", draftLabel: "نص الطلب الجاهز", openWhatsApp: "فتح واتساب", openEmail: "فتح البريد", copyMessage: "نسخ الرسالة",
       draftReady: "رسالتك جاهزة للمراجعة. اختر واتساب أو البريد لإكمال الإرسال بنفسك.", draftChanged: "تم تعديل التفاصيل. جهّز الرسالة مجدداً لتضمين التغييرات.", copied: "نُسخت الرسالة. يمكنك لصقها في تطبيق المراسلة.", copyFallback: "حُدد نص الرسالة. انسخه من قائمة النسخ في جهازك.",
       inquirySubject: "استفسار من موقع شركة جمال غانم", phoneLabel: "رقم التواصل", privacyLink: "الخصوصية والمساعد", sendMessage: "إرسال", clearChat: "مسح المحادثة", chatPrivacyNote: "تُرسل أسئلتك إلى ElevenLabs لتوليد الرد.", navLabel: "التنقل الرئيسي",
       nameRequired: "يرجى كتابة اسمك.", nameTooLong: "اكتب اسماً لا يزيد على 80 حرفاً.", phoneTooLong: "اكتب رقم تواصل لا يزيد على 32 حرفاً.", serviceRequired: "اختر مجال الاهتمام من القائمة.",
@@ -72,10 +72,10 @@ function buildInquiryDraft(fields, strings) {
       faq2Q: "Where are the Rami Market branches?", faq2A: "The first branch is in Al-Maidan, Deir al-Ghusun. The second is on the main street at the Sha’rawiya junction in Deir al-Ghusun.",
       faq3Q: "Can I ask about wholesale Hatlo products?", faq3A: "Yes. Contact the company for current products, pack sizes and supply details. Prices and quantities are confirmed directly with the team.",
       faq4Q: "What can the AI assistant help with?", faq4A: "It can explain the company, services and branches in Arabic, English and Chinese. Contact the company team to confirm pricing, availability or place an order.",
-      contactEyebrow: "Your next conversation starts here", inquiryTitle: "Tell us what you need", inquiryIntro: "Choose a service and add your details. Prepare your message, then send it through the channel you prefer.",
+      contactEyebrow: "Your next conversation starts here", inquiryTitle: "Tell us what you need", inquiryIntro: "Choose a service and add your details, then continue directly to WhatsApp.",
       fieldName: "Name", fieldPhone: "Contact number (optional)", fieldService: "Area of interest", selectService: "Choose a service", fieldMessage: "Enquiry details",
-      messagePlaceholder: "Product, approximate quantity and any details that help us understand your enquiry…", inquiryNote: "Your draft is prepared in your browser. Nothing is sent automatically; you review and send it yourself through WhatsApp or email.",
-      prepareMessage: "Prepare my enquiry", draftLabel: "Prepared enquiry", openWhatsApp: "Open WhatsApp", openEmail: "Open email", copyMessage: "Copy message",
+      messagePlaceholder: "Product, approximate quantity and any details that help us understand your enquiry…", inquiryNote: "Your message opens in WhatsApp. Press Send to confirm.",
+      prepareMessage: "Send via WhatsApp", draftLabel: "Prepared enquiry", openWhatsApp: "Open WhatsApp", openEmail: "Open email", copyMessage: "Copy message",
       draftReady: "Your draft is ready to review. Open WhatsApp or email to send it yourself.", draftChanged: "Details have changed. Prepare your message again to include the changes.", copied: "Message copied. You can paste it into your messaging app.", copyFallback: "The message is selected. Use your device’s copy command.",
       inquirySubject: "Enquiry from the Jamal Ghanem website", phoneLabel: "Contact number", privacyLink: "Privacy & assistant", sendMessage: "Send", clearChat: "Clear chat", chatPrivacyNote: "Your questions are sent to ElevenLabs to generate replies.", navLabel: "Main navigation",
       nameRequired: "Please enter your name.", nameTooLong: "Use a name of 80 characters or fewer.", phoneTooLong: "Use a contact number of 32 characters or fewer.", serviceRequired: "Choose an area of interest from the list.",
@@ -90,10 +90,10 @@ function buildInquiryDraft(fields, strings) {
       faq2Q: "拉米超市分店在哪里？", faq2A: "第一分店位于代尔古松中心广场（Al-Maidan）。第二分店位于代尔古松主街的沙拉维亚路口。",
       faq3Q: "可以咨询 Hatlo 产品批发吗？", faq3A: "可以。请联系公司了解当前产品、包装规格和供应详情。价格与数量由团队直接确认。",
       faq4Q: "AI 助手可以提供哪些帮助？", faq4A: "您可以用阿拉伯语、英语或中文了解公司、服务和分店。价格、供货情况和订单请直接向公司团队确认。",
-      contactEyebrow: "从一次交流开始", inquiryTitle: "告诉我们您的需求", inquiryIntro: "选择服务并填写详情。生成消息后，使用您选择的方式发送。",
+      contactEyebrow: "从一次交流开始", inquiryTitle: "告诉我们您的需求", inquiryIntro: "选择服务并填写详情，然后直接打开 WhatsApp。",
       fieldName: "姓名", fieldPhone: "联系电话（选填）", fieldService: "感兴趣的业务", selectService: "选择服务", fieldMessage: "咨询详情",
-      messagePlaceholder: "产品、预计数量，以及有助于我们了解需求的其他信息…", inquiryNote: "草稿在您的浏览器内生成，不会自动发送。请检查后自行通过 WhatsApp 或电子邮件发送。",
-      prepareMessage: "生成咨询消息", draftLabel: "咨询消息草稿", openWhatsApp: "打开 WhatsApp", openEmail: "打开邮件", copyMessage: "复制消息",
+      messagePlaceholder: "产品、预计数量，以及有助于我们了解需求的其他信息…", inquiryNote: "消息将在 WhatsApp 中打开，请点击发送确认。",
+      prepareMessage: "通过 WhatsApp 发送", draftLabel: "咨询消息草稿", openWhatsApp: "打开 WhatsApp", openEmail: "打开邮件", copyMessage: "复制消息",
       draftReady: "草稿已生成，请检查后打开 WhatsApp 或电子邮件自行发送。", draftChanged: "内容已修改，请重新生成消息。", copied: "消息已复制，可以粘贴至聊天应用。", copyFallback: "消息已选中，请使用设备的复制功能。",
       inquirySubject: "来自贾马尔·加奈姆公司网站的咨询", phoneLabel: "联系电话", privacyLink: "隐私与助手", sendMessage: "发送", clearChat: "清除对话", chatPrivacyNote: "您的问题会发送至 ElevenLabs 以生成回复。", navLabel: "主导航",
       nameRequired: "请输入您的姓名。", nameTooLong: "姓名不得超过 80 个字符。", phoneTooLong: "联系电话不得超过 32 个字符。", serviceRequired: "请从列表中选择感兴趣的业务。",
@@ -204,6 +204,7 @@ function buildInquiryDraft(fields, strings) {
     emailLink.href = prepared.emailUrl;
     result.hidden = false;
     setStatus("draftReady");
+    if (typeof window.open === "function") window.open(prepared.whatsappUrl, "_blank", "noopener,noreferrer");
     draft.focus({ preventScroll: true });
     result.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
