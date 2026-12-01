@@ -1,8 +1,5 @@
 "use strict";
 
-const INQUIRY_SERVICE_KEYS = Object.freeze({
-  import: "v1t", supply: "v2t", hatlo: "v3t", retail: "v4t",
-});
 
 // Pure draft preparation: no network, storage, DOM or navigation side effects.
 function buildInquiryDraft(fields, strings) {
@@ -11,24 +8,20 @@ function buildInquiryDraft(fields, strings) {
   const name = singleLine(fields.name);
   const phone = singleLine(fields.phone);
   const message = String(fields.message ?? "").replace(/\r\n?/g, "\n").trim();
-  const service = String(fields.service ?? "");
   const substantiveLength = (value) => [...value.replace(/[\s\p{Cf}]/gu, "")].length;
   const errors = {};
   if (String(fields.website ?? "").trim()) errors.website = "invalidRequest";
   if (!substantiveLength(name)) errors.name = "nameRequired";
   else if (name.length > 80) errors.name = "nameTooLong";
   if (phone.length > 32) errors.phone = "phoneTooLong";
-  if (!Object.hasOwn(INQUIRY_SERVICE_KEYS, service)) errors.service = "serviceRequired";
   if (substantiveLength(message) < 10) errors.message = "messageRequired";
   else if (message.length > 1200) errors.message = "messageTooLong";
   if (Object.keys(errors).length) return { valid: false, errors };
-  const label = strings[INQUIRY_SERVICE_KEYS[service]];
-  const lines = [strings.inquirySubject, "", strings.fieldName + ": " + name,
-    strings.fieldService + ": " + label];
+  const lines = [strings.inquirySubject, "", strings.fieldName + ": " + name];
   if (phone) lines.push(strings.phoneLabel + ": " + phone);
   lines.push("", strings.fieldMessage + ":", message, "", "https://jamalghanem.co/");
   const text = lines.join("\n");
-  const subject = strings.inquirySubject + " — " + label;
+  const subject = strings.inquirySubject;
   return {
     valid: true,
     errors: {},
@@ -54,7 +47,7 @@ function buildInquiryDraft(fields, strings) {
       faq2Q: "أين تقع فروع رامي ماركت؟", faq2A: "الفرع الأول في دير الغصون، الميدان. والفرع الثاني في دير الغصون، الشارع الرئيسي، مفترق الشعراوية.",
       faq3Q: "هل يمكن الاستفسار عن منتجات هاتلو بالجملة؟", faq3A: "نعم، تواصل مع الشركة لمعرفة المنتجات المتوفرة وأحجام العبوات وتفاصيل التوريد. تُؤكَّد الأسعار والكميات مباشرة مع الفريق.",
       faq4Q: "ما الذي يستطيع المساعد الذكي تقديمه؟", faq4A: "يساعدك في التعرف على الشركة والخدمات والفروع بالعربية والإنجليزية والصينية. لتأكيد الأسعار والتوفر أو تقديم طلب، تواصل مع فريق الشركة.",
-      contactEyebrow: "مساحة لفكرتك القادمة", inquiryTitle: "حدّثنا عن طلبك", inquiryIntro: "اختر الخدمة واكتب التفاصيل، ثم انتقل مباشرة إلى واتساب.",
+      contactEyebrow: "مساحة لفكرتك القادمة", inquiryTitle: "حدّثنا عن طلبك", inquiryIntro: "اكتب تفاصيل طلبك، ثم انتقل مباشرة إلى واتساب.",
       fieldName: "الاسم", fieldPhone: "رقم التواصل (اختياري)", fieldService: "مجال الاهتمام", selectService: "اختر الخدمة", fieldMessage: "تفاصيل الطلب",
       messagePlaceholder: "المنتج، الكمية التقريبية، وأي تفاصيل تساعدنا على فهم طلبك…", inquiryNote: "تفتح رسالتك جاهزة في واتساب؛ اضغط إرسال لتأكيد الطلب.",
       prepareMessage: "إرسال عبر واتساب", draftLabel: "نص الطلب الجاهز", openWhatsApp: "فتح واتساب", openEmail: "فتح البريد", copyMessage: "نسخ الرسالة",
@@ -72,7 +65,7 @@ function buildInquiryDraft(fields, strings) {
       faq2Q: "Where are the Rami Market branches?", faq2A: "The first branch is in Al-Maidan, Deir al-Ghusun. The second is on the main street at the Sha’rawiya junction in Deir al-Ghusun.",
       faq3Q: "Can I ask about wholesale Hatlo products?", faq3A: "Yes. Contact the company for current products, pack sizes and supply details. Prices and quantities are confirmed directly with the team.",
       faq4Q: "What can the AI assistant help with?", faq4A: "It can explain the company, services and branches in Arabic, English and Chinese. Contact the company team to confirm pricing, availability or place an order.",
-      contactEyebrow: "Your next conversation starts here", inquiryTitle: "Tell us what you need", inquiryIntro: "Choose a service and add your details, then continue directly to WhatsApp.",
+      contactEyebrow: "Your next conversation starts here", inquiryTitle: "Tell us what you need", inquiryIntro: "Add your details, then continue directly to WhatsApp.",
       fieldName: "Name", fieldPhone: "Contact number (optional)", fieldService: "Area of interest", selectService: "Choose a service", fieldMessage: "Enquiry details",
       messagePlaceholder: "Product, approximate quantity and any details that help us understand your enquiry…", inquiryNote: "Your message opens in WhatsApp. Press Send to confirm.",
       prepareMessage: "Send via WhatsApp", draftLabel: "Prepared enquiry", openWhatsApp: "Open WhatsApp", openEmail: "Open email", copyMessage: "Copy message",
@@ -90,7 +83,7 @@ function buildInquiryDraft(fields, strings) {
       faq2Q: "拉米超市分店在哪里？", faq2A: "第一分店位于代尔古松中心广场（Al-Maidan）。第二分店位于代尔古松主街的沙拉维亚路口。",
       faq3Q: "可以咨询 Hatlo 产品批发吗？", faq3A: "可以。请联系公司了解当前产品、包装规格和供应详情。价格与数量由团队直接确认。",
       faq4Q: "AI 助手可以提供哪些帮助？", faq4A: "您可以用阿拉伯语、英语或中文了解公司、服务和分店。价格、供货情况和订单请直接向公司团队确认。",
-      contactEyebrow: "从一次交流开始", inquiryTitle: "告诉我们您的需求", inquiryIntro: "选择服务并填写详情，然后直接打开 WhatsApp。",
+      contactEyebrow: "从一次交流开始", inquiryTitle: "告诉我们您的需求", inquiryIntro: "填写详情，然后直接打开 WhatsApp。",
       fieldName: "姓名", fieldPhone: "联系电话（选填）", fieldService: "感兴趣的业务", selectService: "选择服务", fieldMessage: "咨询详情",
       messagePlaceholder: "产品、预计数量，以及有助于我们了解需求的其他信息…", inquiryNote: "消息将在 WhatsApp 中打开，请点击发送确认。",
       prepareMessage: "通过 WhatsApp 发送", draftLabel: "咨询消息草稿", openWhatsApp: "打开 WhatsApp", openEmail: "打开邮件", copyMessage: "复制消息",
@@ -110,7 +103,7 @@ function buildInquiryDraft(fields, strings) {
   const whatsappLink = document.getElementById("inquiryWhatsApp");
   const emailLink = document.getElementById("inquiryEmail");
   const copyButton = document.getElementById("copyInquiry");
-  const controls = form ? Object.fromEntries(["name", "phone", "service", "message", "website"]
+  const controls = form ? Object.fromEntries(["name", "phone", "message", "website"]
     .map((key) => [key, form.elements.namedItem(key)])) : {};
   let stateKey = "";
   let draftVersion = 0;
@@ -160,9 +153,7 @@ function buildInquiryDraft(fields, strings) {
   localize(true);
 
   if (!form || !result || !draft || !whatsappLink || !emailLink || !copyButton
-    || !controls.name || !controls.phone || !controls.service || !controls.message) return;
-  const service = new URLSearchParams(location.search).get("service");
-  if (Object.hasOwn(INQUIRY_SERVICE_KEYS, service)) controls.service.value = service;
+    || !controls.name || !controls.phone || !controls.message) return;
   function onEdit(event) {
     invalidateDraft();
     const field = event.target.name;
