@@ -13,8 +13,10 @@
  <link href="https://jamalghanem.co/" rel="canonical"/>
  <link href="assets/jg-mark.svg" rel="icon" type="image/svg+xml"/>
  <link as="font" crossorigin="anonymous" href="assets/fonts/cairo-arabic-variable.woff2" rel="preload" type="font/woff2"/>
- <link href="styles.css?v=20261201" rel="stylesheet"/>
- <link href="corporate.css?v=20261201-cinematic" rel="stylesheet"/>
+ <link rel="preload" as="image" href="assets/port-terminal-small.avif" media="(max-width: 688px)" type="image/avif" fetchpriority="high"/>
+ <link rel="preload" as="image" href="assets/port-terminal.avif" media="(min-width: 689px)" type="image/avif" fetchpriority="high"/>
+ <link href="styles.css?v=20261201-perf" rel="stylesheet"/>
+ <link href="corporate.css?v=20261201-perf" rel="stylesheet"/>
  <script defer="" src="app.js?v=20261201">
  </script>
  <script defer="" src="agent-chat.js?v=20261201">
@@ -335,7 +337,7 @@
       </div>
      </div>
      <figure class="aboutvisual" data-reveal="">
-      <img alt="" class="tradephoto" decoding="async" height="734" loading="lazy" src="assets/warehouse-operations.webp" width="1100"/>
+      <img alt="" class="tradephoto" decoding="async" height="734" loading="lazy" fetchpriority="low" src="assets/warehouse-operations.webp" width="1100"/>
       <figcaption class="photo-note" data-i="photoNote">
        صورة توضيحية
       </figcaption>
@@ -362,7 +364,7 @@
      </div>
      <div class="sl">
       <article class="sv" data-reveal="" id="import">
-       <img alt="" class="service-photo" decoding="async" height="506" loading="lazy" src="assets/port-terminal-small.webp" width="900"/>
+       <img alt="" class="service-photo" decoding="async" height="506" loading="lazy" fetchpriority="low" src="assets/port-terminal-small.webp" width="900"/>
        <div class="service-copy">
         <h3 data-i="v1t">
          الاستيراد من الصين
@@ -376,7 +378,7 @@
        </div>
       </article>
       <article class="sv" data-reveal="" id="supply">
-       <img alt="" class="service-photo" decoding="async" height="628" loading="lazy" src="assets/order-dispatch.webp" width="960"/>
+       <img alt="" class="service-photo" decoding="async" height="628" loading="lazy" fetchpriority="low" src="assets/order-dispatch.webp" width="960"/>
        <div class="service-copy">
         <h3 data-i="v2t">
          التوريد للتجار والمتاجر
@@ -390,7 +392,7 @@
        </div>
       </article>
       <article class="sv" data-reveal="" id="hatlo">
-       <img alt="" class="service-photo" decoding="async" height="900" loading="lazy" src="assets/potato-chips.webp" width="900"/>
+       <img alt="" class="service-photo" decoding="async" height="900" loading="lazy" fetchpriority="low" src="assets/potato-chips.webp" width="900"/>
        <div class="service-copy">
         <h3 data-i="v3t">
          هاتلو · الغانم
@@ -404,7 +406,7 @@
        </div>
       </article>
       <article class="sv" data-reveal="" id="retail">
-       <img alt="" class="service-photo" decoding="async" height="800" loading="lazy" src="assets/grocery-aisle.webp" width="1200"/>
+       <img alt="" class="service-photo" decoding="async" height="800" loading="lazy" fetchpriority="low" src="assets/grocery-aisle.webp" width="1200"/>
        <div class="service-copy">
         <h3 data-i="v4t">
          البيع بالتجزئة
@@ -490,7 +492,7 @@
      <div class="pj">
       <figure class="pi p1" data-category="retail" data-photo-kind="actual" data-reveal="">
        <div class="project-image branch-photo branch-photo-first">
-        <img alt="واجهة رامي ماركت في الميدان" data-i-alt="branchOneAlt" decoding="async" height="1272" loading="lazy" src="assets/rami-storefronts.webp" width="900"/>
+        <img alt="واجهة رامي ماركت في الميدان" data-i-alt="branchOneAlt" decoding="async" height="1272" loading="lazy" fetchpriority="low" src="assets/rami-storefronts.webp" width="900"/>
        </div>
        <figcaption>
         <span class="project-kind" data-i="retailCategory">
@@ -508,7 +510,7 @@
        </button>
       </figure>
       <figure class="pi p2" data-category="food" data-photo-kind="actual" data-reveal="">
-       <img alt="عبوات شيبس هاتلو الأصلية" data-i-alt="hatloPackAlt" decoding="async" height="800" loading="lazy" src="assets/hatlo-chips.webp" width="800"/>
+       <img alt="عبوات شيبس هاتلو الأصلية" data-i-alt="hatloPackAlt" decoding="async" height="800" loading="lazy" fetchpriority="low" src="assets/hatlo-chips.webp" width="800"/>
        <figcaption>
         <span class="project-kind" data-i="brandCategory">
          علامتنا الغذائية · هاتلو
@@ -525,7 +527,7 @@
        </button>
       </figure>
       <figure class="pi p3" data-category="food" data-photo-kind="illustrative" data-reveal="">
-       <img alt="وعاء من حب دوار الشمس بقشره" data-i-alt="seedsAlt" decoding="async" height="675" loading="lazy" src="assets/sunflower-seeds.webp" width="900"/>
+       <img alt="وعاء من حب دوار الشمس بقشره" data-i-alt="seedsAlt" decoding="async" height="675" loading="lazy" fetchpriority="low" src="assets/sunflower-seeds.webp" width="900"/>
        <figcaption>
         <span class="project-kind" data-i="productCategory">
          من تشكيلة هاتلو
@@ -542,7 +544,7 @@
        </button>
       </figure>
       <figure class="pi p4" data-category="food" data-photo-kind="illustrative" data-reveal="">
-       <img alt="وعاء يضم رقائق بطاطا وسناكات" data-i-alt="snacksAlt" decoding="async" height="1100" loading="lazy" src="assets/snack-selection.webp" width="733"/>
+       <img alt="وعاء يضم رقائق بطاطا وسناكات" data-i-alt="snacksAlt" decoding="async" height="1100" loading="lazy" fetchpriority="low" src="assets/snack-selection.webp" width="733"/>
        <figcaption>
         <span class="project-kind" data-i="productCategory">
          من تشكيلة هاتلو
@@ -572,7 +574,7 @@
      <div class="br">
       <article class="branch" data-reveal="">
        <div class="branch-photo branch-photo-first">
-        <img alt="واجهة رامي ماركت في الميدان" data-i-alt="branchOneAlt" decoding="async" height="1272" loading="lazy" src="assets/rami-storefronts.webp" width="900"/>
+        <img alt="واجهة رامي ماركت في الميدان" data-i-alt="branchOneAlt" decoding="async" height="1272" loading="lazy" fetchpriority="low" src="assets/rami-storefronts.webp" width="900"/>
        </div>
        <div class="branch-copy">
         <small data-i="b1">
@@ -588,7 +590,7 @@
       </article>
       <article class="branch" data-reveal="">
        <div class="branch-photo branch-photo-second">
-        <img alt="واجهة رامي ماركت ٢ عند مفترق الشعراوية" data-i-alt="branchTwoAlt" decoding="async" height="1272" loading="lazy" src="assets/rami-storefronts.webp" width="900"/>
+        <img alt="واجهة رامي ماركت ٢ عند مفترق الشعراوية" data-i-alt="branchTwoAlt" decoding="async" height="1272" loading="lazy" fetchpriority="low" src="assets/rami-storefronts.webp" width="900"/>
        </div>
        <div class="branch-copy">
         <small data-i="b2">
