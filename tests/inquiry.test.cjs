@@ -35,7 +35,7 @@ function harness({ lang = "ar", query = "", clipboard } = {}) {
     select() { this.selected = true; }
     scrollIntoView() {}
   }
-  const fields = Object.fromEntries(["name", "phone", "service", "message"].map(key => [key, new Element(key)]));
+  const fields = Object.fromEntries(["name", "phone", "message"].map(key => [key, new Element(key)]));
   const form = new Element();
   form.elements = { namedItem: key => fields[key] || null };
   form.reportValidity = () => Object.values(fields).every(field => !field.validityMessage);
@@ -51,9 +51,10 @@ function harness({ lang = "ar", query = "", clipboard } = {}) {
   document.getElementById = key => ids[key] || null;
   document.querySelector = () => null;
   let translateCalls = 0;
+  const opened = [];
   const context = vm.createContext({
     document,
-    window: { JGSite: { translate() { translateCalls += 1; } } },
+    window: { open(...args) { opened.push(args); }, JGSite: { translate() { translateCalls += 1; } } },
     location: { search: query }, URLSearchParams,
     matchMedia: () => ({ matches: true }),
     navigator: { clipboard: clipboard || { writeText: async () => {} } },
@@ -61,11 +62,11 @@ function harness({ lang = "ar", query = "", clipboard } = {}) {
   vm.runInContext(translations, context, { filename: "app.js translations" });
   vm.runInContext(source, context, { filename: "experience.js" });
   function fill(overrides = {}) {
-    const values = { name: "رامي غانم", phone: "+972 599 128888", service: "import", message: "أريد الاستفسار عن استيراد كمية من المنتجات.", ...overrides };
+    const values = { name: "رامي غانم", phone: "+972 599 128888", message: "أريد الاستفسار عن توفر كمية من المنتجات.", ...overrides };
     for (const [key, value] of Object.entries(values)) if (fields[key]) fields[key].value = value;
     return values;
   }
-  return { context, document, fields, form, ids, submit, fill, translations: () => translateCalls };
+  return { context, document, fields, form, ids, submit, fill, opened, translations: () => translateCalls };
 }
 
 test("prepares an Arabic draft with lossless URL encoding and a fixed recipient", () => {
@@ -85,13 +86,13 @@ test("prepares an Arabic draft with lossless URL encoding and a fixed recipient"
   assert.equal([...email.searchParams.keys()].join(","), "subject,body");
 });
 
-test("supports every actual page language and all four service choices", () => {
+test("supports every actual page language without a service field", () => {
   const h = harness();
   const messages = { ar: "أريد الاستفسار عن توريد المنتجات", en: "Please provide the available wholesale pack sizes.", zh: "我想咨询产品的批发包装规格和供货情况。" };
   for (const language of ["ar", "en", "zh"]) {
-    for (const service of ["import", "supply", "hatlo", "retail"]) {
-      const draft = h.context.buildInquiryDraft({ name: "Visitor", phone: "", service, message: messages[language] }, h.context.T[language]);
-      assert.equal(draft.valid, true, `${language}/${service}`);
+    {
+      const draft = h.context.buildInquiryDraft({ name: "Visitor", phone: "", message: messages[language] }, h.context.T[language]);
+      assert.equal(draft.valid, true, language);
       assert(draft.text.startsWith(h.context.T[language].inquirySubject));
       assert(draft.text.includes(messages[language]));
       assert(!draft.text.includes("undefined"));
@@ -100,13 +101,12 @@ test("supports every actual page language and all four service choices", () => {
   }
 });
 
-test("rejects blank or invisible fields and unsupported services without producing links", () => {
+test("rejects blank or invisible fields without producing links", () => {
   const h = harness();
   const valid = h.fill();
   for (const [field, value] of [
     ["name", "   \n\t"], ["name", "\u200b\u200c\ufeff"],
     ["message", "             "], ["message", "short    "],
-    ["service", ""], ["service", "__proto__"], ["service", "constructor"],
     ["website", "https://spam.invalid/"],
   ]) {
     const result = h.context.buildInquiryDraft({ ...valid, [field]: value }, h.context.T.en);
@@ -131,14 +131,14 @@ test("accepts the full message boundary and rejects overflow instead of truncati
   }
 });
 
-test("enables draft preparation only after binding handlers and honors the service query", () => {
+test("enables draft preparation only after binding handlers without a service field", () => {
   const h = harness({ query: "?service=supply" });
   assert.equal(h.submit.disabled, false);
-  assert.equal(h.fields.service.value, "supply");
+  assert.equal(h.fields.service, undefined);
   assert(h.form.listeners.has("submit"));
   assert.equal(h.ids.inquiryResult.hidden, true);
   const other = harness({ query: "?service=constructor" });
-  assert.equal(other.fields.service.value, "");
+  assert.equal(other.fields.service, undefined);
 });
 
 test("editing a prepared inquiry removes stale links and whitespace errors are explained", async () => {
@@ -199,4 +199,11 @@ test("unavailable clipboard selects the current draft for a manual copy", async 
   await h.ids.copyInquiry.emit("click");
   assert.equal(h.ids.inquiryDraft.selected, true);
   assert.equal(h.ids.inquiryStatus.textContent, h.context.T.ar.copyFallback);
+});
+
+test("valid submission opens WhatsApp directly with the complete draft", async () => {
+  const h = harness(); h.fill(); await h.form.emit("submit");
+  assert.equal(h.opened.length, 1);
+  assert.equal(h.opened[0][0], h.ids.inquiryWhatsApp.href);
+  assert.equal(new URL(h.opened[0][0]).searchParams.get("text"), h.ids.inquiryDraft.value);
 });
